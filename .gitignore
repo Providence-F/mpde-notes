@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────────────────────
+# mpde · 版本库忽略规则
+# 原则：能由源码/脚本重建的东西不进库；不可再生的小文件才进库。
+# 每次放宽这里的规则，先问一句"别人 clone 下来少了它能不能干活"。
+# ─────────────────────────────────────────────────────────────
+
+# ── 中间产物：整目录可删可重建
+build/
+*.tmp.html
+
+# ── Python 缓存
+__pycache__/
+*.py[cod]
+
+# ── 派生资料（体积大，有重建脚本）
+# 03-图/pages/  16 份课件的逐页 PNG，由 工具/render.sh + 工具/render_pdfjs.py 生成
+# src/ascii/    由 工具/prepare_src.py 从 src/raw/ 复制改名
+03-图/pages/
+src/ascii/
+
+# ── 私密：本机密钥，绝不进库（模板见 工具/ai-config.example.json）
+工具/ai-config.json
+
+# ── 已被 git 取代的手工备份 / 隔离区
+_backup/
+_attic/
+
+# ── 系统与编辑器碎片
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

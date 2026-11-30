@@ -1,0 +1,636 @@
+<!doctype html>
+<!-- 由 工具/build.py 生成，勿手改。源：README.md sha256:86f5e970d54c -->
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学物理方程 · 自学工程</title>
+<style>
+/* 全站唯一设计令牌。构建期内联（页面不 <link>），保证单文件离线可用。 */
+:root {
+  /* 底色：从低到高只分四级，靠发丝线分层，不靠阴影 */
+  --bg:#0d1015;
+  --bg-elev:#12171f;
+  --surface:#161c25;
+  --surface-2:#0a0d12;
+  --line:#1e2631;
+  --line-strong:#2a3442;
+
+  /* 文字 */
+  --ink:#e9edf2;
+  --ink-2:#c2cbd7;
+  --muted:#8b96a6;
+  --dim:#5b6675;
+
+  /* 强调：青只给交互，黄只给先猜，绿只给补丁，红只给错误 */
+  --accent:#58C4DD;
+  --accent-soft:rgba(88,196,221,.10);
+  --focus:rgba(88,196,221,.45);
+  --warn:#F4D345;
+  --ok:#83C167;
+  --danger:#e08a8a;
+
+  /* 字体 */
+  --font-ui:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --fs-xs:11.5px;
+  --fs-sm:12.5px;
+  --fs-ui:13.5px;
+  --lh-ui:1.75;
+  --fs-read:17px;
+  --lh-read:1.95;
+  --fs-home:16px;
+  --lh-home:1.75;
+
+  /* 间距（4 的倍数） */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
+
+  /* 圆角 */
+  --r-sm:6px; --r-md:8px; --r-lg:12px;
+
+  /* 阴影：正文区不用，只有浮层 */
+  --sh-panel:0 20px 48px rgba(0,0,0,.55);
+  --sh-sheet:0 -12px 40px rgba(0,0,0,.5);
+
+  /* 动效 */
+  --e1:160ms cubic-bezier(.2,.6,.2,1);
+  --e2:240ms cubic-bezier(.2,.6,.2,1);
+}
+@media (prefers-reduced-motion:reduce) {
+  :root { --e1:0ms; --e2:0ms; }
+}
+
+* { box-sizing:border-box; }
+html { background:var(--bg); }
+::selection { background:rgba(88,196,221,.28); }
+:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+
+/* Chrome/Edge 用 webkit 伪元素；Firefox 只能用标准属性。
+   两者不能同时写：写了 scrollbar-color，Chrome 会忽略 ::-webkit-scrollbar。 */
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:#232c39; border-radius:6px;
+  border:3px solid transparent; background-clip:padding-box; }
+::-webkit-scrollbar-thumb:hover { background:#38465a; background-clip:padding-box; }
+::-webkit-scrollbar-corner { background:transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width:thin; scrollbar-color:#232c39 transparent; }
+}
+
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font-ui); font-size:var(--fs-read); line-height:var(--lh-read);
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  main { max-width:46em; margin:0 auto; padding:72px 30px 180px; }
+  h1 { font-size:2em; line-height:1.4; margin:0 0 1.2em; font-weight:600; color:var(--ink); letter-spacing:.01em; }
+  h2 { font-size:1.4em; margin:3.6em 0 1.1em; font-weight:600; color:var(--ink);
+       padding-bottom:.5em; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.12em; margin:2.4em 0 .7em; font-weight:600; color:var(--ink-2); }
+  h4 { font-size:1em; margin:1.7em 0 .5em; color:var(--muted); }
+  p { margin:1.15em 0; }
+  strong { color:var(--ink); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  blockquote {
+    margin:1.8em 0; padding:.2em 0 .2em 1.2em; border-left:2px solid var(--line-strong);
+    color:var(--ink-2);
+  }
+  blockquote p { margin:.45em 0; }
+  blockquote strong { color:var(--ink); }
+  code { font-family:var(--font-mono); font-size:.88em;
+    background:var(--surface); padding:.14em .4em; border-radius:4px; color:var(--ink-2); }
+  pre { background:var(--surface-2); border:1px solid var(--line); padding:16px 18px;
+    overflow-x:auto; border-radius:var(--r-md); line-height:1.7; }
+  pre code { background:none; padding:0; }
+  table { border-collapse:collapse; width:100%; margin:1.8em 0; font-size:.93em; }
+  th,td { border:1px solid var(--line); padding:9px 13px; text-align:left; vertical-align:top; }
+  th { background:var(--surface); font-weight:600; color:var(--ink-2); }
+  tr:nth-child(even) td { background:rgba(255,255,255,.012); }
+  hr { border:none; border-top:1px solid var(--line); margin:3em 0; }
+  ul,ol { padding-left:1.45em; }
+  li { margin:.5em 0; }
+  li::marker { color:var(--dim); }
+  mjx-container { color:var(--ink) !important; }
+  mjx-container[display="true"] { margin:1.4em 0 !important; }
+
+  /* ---- 思考题：不套盒子，只留一道黄线 ---- */
+  details.check { margin:2em 0; padding:.1em 0 .1em 1.1em;
+    border-left:2px solid var(--warn); }
+  details.check summary { cursor:pointer; font-weight:600; color:var(--warn); }
+  details.check summary:hover { color:var(--ink); }
+  details.check p { margin:.6em 0 0; color:var(--ink-2); }
+
+  /* ---- 交互图：唯一需要实底的对象 ---- */
+  figure.fig { margin:2.4em 0; padding:18px 18px 14px; background:var(--surface);
+    border:1px solid var(--line); border-radius:var(--r-md); }
+  figure.fig .fig-h { font-size:.95em; font-weight:600; color:var(--ink-2); margin-bottom:12px;
+    letter-spacing:.02em; }
+  figure.fig canvas { display:block; width:100%; border-radius:4px; cursor:default; }
+  figure.fig .fig-c { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-top:12px; }
+  figure.fig figcaption { margin-top:10px; font-size:.85em; line-height:1.75; color:var(--muted);
+    border-top:1px solid var(--line); padding-top:10px; }
+  figure.fig label { display:flex; align-items:center; gap:7px; font-size:.84em; color:var(--muted); }
+  figure.fig input[type=range] { width:130px; accent-color:var(--accent); }
+  figure.fig button { background:var(--surface-2); color:var(--ink-2); border:1px solid var(--line-strong);
+    border-radius:var(--r-sm); padding:4px 12px; font-size:.84em; cursor:pointer; font-family:inherit; }
+  figure.fig button:hover { border-color:var(--accent); color:var(--accent); }
+  figure.fig button.on { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+  figure.fig .fig-btns { display:inline-flex; gap:6px; align-items:center; }
+  figure.fig .fig-btns button { padding:4px 10px; font-size:.82em; }
+
+  /* ---- 推导：正文里的证明，不是卡片 ---- */
+  .derive { margin:2.8em 0; padding:0; background:none; border:0; }
+  .derive .d-h { display:flex; align-items:baseline; gap:.7em; flex-wrap:wrap;
+    padding-bottom:.55em; border-bottom:1px solid var(--line); margin-bottom:1em; }
+  .derive .d-title { font-size:1.12em; font-weight:600; color:var(--ink); letter-spacing:.01em; }
+  .derive .d-goal { color:var(--muted); font-size:.9em; }
+  .derive .d-plan { margin:.2em 0 .55em; color:var(--ink-2); font-size:.94em; line-height:1.8; }
+  .derive .d-plan::before { content:"路线："; color:var(--dim); font-size:.9em; }
+  .derive .d-sym { margin:.1em 0 .5em; color:var(--muted); font-size:.88em; line-height:1.8; }
+  .derive .d-sym::before { content:"符号："; color:var(--dim); }
+  .derive .d-have,.derive .d-want { font-size:.93em; color:var(--ink-2); margin:.2em 0; line-height:1.8; }
+  .derive .d-have b,.derive .d-want b { color:var(--dim); font-weight:500; font-size:.9em; }
+  .derive .d-row { position:relative; margin:1.5em 0 0; padding-left:2.2em; }
+  .derive .d-act { color:var(--ink); font-size:1em; font-weight:600; line-height:1.75; }
+  .derive .d-act i { position:absolute; left:0; top:.12em; width:1.6em; font-style:normal;
+    font-size:.82em; font-weight:500; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .derive .d-math { margin:.5em 0 .35em; overflow-x:auto; overflow-y:hidden; }
+  .derive .d-math mjx-container[display="true"] { margin:.25em 0 !important; text-align:left !important; }
+  .derive .d-math mjx-container[display="true"] svg { max-width:100%; height:auto; }
+  .derive .d-why { color:var(--muted); font-size:.9em; line-height:1.85; }
+  .derive .d-note { color:var(--muted); font-size:.9em; }
+  /* @op：用到的恒等式／操作；@need：用到的概念。两者都贴在它解释的那一步下面。 */
+  .derive .d-op, .derive .d-need { margin:.75em 0 .1em; padding:.5em .75em;
+    border-radius:0 5px 5px 0; font-size:.92em; line-height:1.85; }
+  .derive .d-op { border-left:2px solid var(--accent); background:rgba(88,196,221,.055); color:var(--ink-2); }
+  .derive .d-need { border-left:2px solid var(--ok); background:rgba(131,193,103,.06); color:var(--ink-2); }
+  .derive .d-tag { display:inline-block; margin-right:.6em; padding:0 .45em; border-radius:4px;
+    font-size:.68em; font-weight:600; letter-spacing:.05em; border:1px solid currentColor;
+    vertical-align:.14em; white-space:nowrap; }
+  .derive .d-op .d-tag { color:var(--accent); }
+  .derive .d-need .d-tag { color:var(--ok); }
+  .derive .d-op .d-note, .derive .d-need .d-note { margin:.35em 0 0; }
+  .derive .d-guess { margin-top:1.8em; padding-left:2.4em; border-left:2px solid var(--warn); }
+  .derive .d-guess .d-act { color:var(--warn); font-size:.92em; }
+  .derive .d-guess .d-act i { left:.2em; color:var(--warn); }
+  .derive .d-gq { margin:.3em 0; color:var(--warn); }
+  .derive .d-ans { margin:.4em 0 .1em; }
+  .derive .d-ans summary { cursor:pointer; color:var(--warn); font-size:.88em; }
+  .derive .d-ansb { color:var(--ink-2); font-size:.9em; margin-top:.3em; }
+
+  /* ---- 选读 / 折叠：去掉实底，只留一条发丝线 ---- */
+  details.aside { margin:2em 0; border:0; border-top:1px solid var(--line); background:none; }
+  details.aside summary { cursor:pointer; padding:.85em 0 .4em; color:var(--ink-2); font-size:.93em; }
+  details.aside summary::before { content:"选读 ▸ "; color:var(--dim); font-size:.86em; }
+  details.aside[open] summary::before { content:"选读 ▾ "; }
+  details.aside .aside-b { padding:0 0 .9em; }
+  details.fold { margin:2em 0; border:0; border-top:1px solid var(--line); background:none; }
+  details.fold summary { cursor:pointer; padding:.85em 0 .4em; color:var(--ink-2); font-size:.93em; }
+  details.fold summary::before { content:"▸ "; color:var(--dim); }
+  details.fold[open] summary::before { content:"▾ "; }
+  details.fold .fold-b { padding:0 0 .9em; }
+  details.fold .fold-b table { margin:.6em 0 1em; }
+
+  /* ---- 即时小补丁：一道绿线，不要底色 ---- */
+  .patch { margin:1.8em 0; padding:.1em 0 .1em 1.1em; border-left:2px solid var(--ok); }
+  .patch .patch-h { color:var(--ok); font-weight:600; font-size:.92em; margin-bottom:.3em; }
+  .patch .patch-b { color:var(--ink-2); font-size:.94em; }
+  .patch .patch-b p { margin:.4em 0; }
+  details.check .ck-hint { color:var(--warn); font-size:.9em; margin:.5em 0 0; }
+  details.check .ck-b { margin-top:.5em; color:var(--ink-2); }
+  details.check .ck-b p { margin:.5em 0; }
+</style><style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style id="MJX-SVG-styles">
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+</style></head>
+<body><main id="out"><h1>数学物理方程 · 自学工程</h1>
+<h2>这是什么</h2>
+<p>一套给自学用的讲义，材料只有这门课的课件（4 章 16 讲，652 页）。目标很具体：让读的人不用先看网课也能往下走。</p>
+<blockquote>
+<p>要改这个项目（写新的一讲、改工具、换样式），先读 <a href="AGENTS.md"><code>AGENTS.md</code></a>：
+里面有目录地图、命令、红线与验收标准。做到哪了看 <a href="ROADMAP.md"><code>ROADMAP.md</code></a>，
+改了什么看 <a href="CHANGELOG.md"><code>CHANGELOG.md</code></a>。本文只讲"怎么用"。</p>
+</blockquote>
+<h2>怎么用</h2>
+<p><strong>双击 <code>启动.bat</code></strong>，浏览器会打开 <code>http://127.0.0.1:8765/</code>，那是这套东西的首页，所有页面都从那里进。</p>
+<p>不想开服务也可以：双击任意 <code>.html</code> 文件照样能读，公式、图、动画都在，只是问不了 AI。</p>
+<p><strong>讲义是单栏的</strong>：图就排在讲到它的那段文字下面，不用来回找。带时间的图默认停在初始时刻，点「▶ 播放」才开始走；直接拖时间滑块会自动暂停，方便定格看某一刻。其余图上的滑块和圆点都可以拖，改动会平滑过渡，不会瞬跳。</p>
+<p><strong>页面之间的走动</strong></p>
+<ul>
+<li>顶部固定一条很薄的栏：左边三横线打开<strong>抽屉</strong>（「目录」四章十六讲，当前一讲高亮；「对话」是问过的记录），中间是<strong>你现在在第几章</strong>，右边是「上一讲 / 下一讲」。</li>
+<li>抽屉最上面有「← 课程目录」，回首页不用按浏览器后退。</li>
+<li>顶部那条细线是<strong>阅读进度</strong>。离开一讲再回来，会<strong>接着上次的位置</strong>；首页那一行的文案也会从「开始读」变成「继续读」。</li>
+<li><code>Esc</code> 关掉抽屉和问答面板。<code>?</code> 直接问屏幕正中的那一段。</li>
+</ul>
+<p><strong>改内容</strong></p>
+<p>目录只有一份数据：<code>工具/toc.json</code>。新增一讲时在它里面填上 <code>href</code>，然后跑</p>
+<pre><code>python 工具/gen_index.py     # 重新生成首页
+python 工具/build.py         # 重新生成正文
+</code></pre>
+
+<p>首页、顶部条、目录抽屉会同时更新，不会出现三处对不上。</p>
+<p>改完跑一次体检，它会查环境、目录、产物是否落后、死链、文风、体积：</p>
+<pre><code>python 工具/check.py
+</code></pre>
+
+<p>只想确认页面有没有落后于 <code>.md</code>（不重建、不开浏览器，一秒出结果）：</p>
+<pre><code>python 工具/build.py --check
+</code></pre>
+
+<p>建议顺序：</p>
+<ol>
+<li><code>00-预备/</code> —— 先看和第 1 章有关的两篇。偏导数、链式法则，当新知识讲，不是复习提纲。</li>
+<li><code>01-讲义/ch1/1.1.html</code> —— 正文。</li>
+<li>哪一句卡住了，回头看 <code>02-课件整理/</code> 里对应页的原文，或者回到预备篇。</li>
+</ol>
+<p>改了 <code>.md</code> 之后，用下面这条命令重新生成 HTML：</p>
+<pre><code>"C:/Users/19932/AppData/Local/Programs/Python/Python312/python.exe" 工具/build.py
+</code></pre>
+
+<p>（PATH 上的 <code>python</code> 是另一个环境，没装需要的包，必须用上面这个绝对路径。）</p>
+<p><strong>HTML 是完全独立的单文件</strong>：公式在构建时已经渲染成 SVG 写进页面，图是内联的 Canvas 脚本，不引用任何外部文件。所以复制到别处、发出去、放 U 盘都能打开。</p>
+<h2>目录</h2>
+<pre><code>00-预备/        按章补的前置知识，当新知识讲
+01-讲义/        主体。按问题展开写，不按课件页序
+     ch1/1.1.md          正文（源）
+     ch1/1.1.figs.js    这一讲的交互图（源，会被内联进 HTML）
+     ch1/1.1.html       产物，别手改；首行有生成标记
+index.html      首页（由 工具/gen_index.py 从 toc.json 生成，别手改）
+bridge.py       本地桥：提供整个站点 + 代理提问
+启动.bat        双击启动本地服务并打开首页
+AGENTS.md       给维护者/AI 的入口：地图、命令、红线、验收
+ROADMAP.md      进度与下一步（唯一真相）
+CHANGELOG.md    改了什么
+docs/README.md  13 份设计文档的地图与权威顺序
+工具/           构建、检查、渲染：build.py / check.py / gen_index.py / prepare_src.py /
+                toc.json（四章十六讲的唯一目录）/ theme.css（设计令牌）/
+                site.js（顶部条、抽屉、进度、位置记忆）/ ask-ai.js（陪读对话前端）/
+                course-map.json（先修与"还没学"）/ ai-config.json（回答模型，含密钥，不入库）
+02-课件整理/    逐页可追溯的底稿，带页号
+03-图/          页面图（核对公式用）；后续的插图放这里
+src/raw/        16 份课件的原件副本（中文名，只读）
+src/ascii/      同上，ASCII 名，供命令行工具读取（由 工具/prepare_src.py 从 raw 复制）
+vendor/         marked、MathJax、pdf.js，全部本地（只在构建时用）
+build/          中间产物，可以整个删掉重跑
+</code></pre>
+
+<h2>怎么加一张图</h2>
+<p>在 Markdown 里写</p>
+<pre><code>:::fig f2 | 邻居的平均 | 图下面的说明文字
+:::
+</code></pre>
+
+<p>图 id 只能是字母数字下划线。在 <code>&lt;讲号&gt;.figs.js</code> 里注册：</p>
+<pre><code class="language-js">window.MPDE.fig('f2', {
+  hRatio: 0.6,                        // 高宽比
+  init: function () { return { t: 0 }; },
+  ctrl: [{ k: 't', min: 0, max: 1, step: 0.01, label: '时间' }],
+  toggles: [['show', '显示分解']],     // 复选框
+  btns: [{ k: 'mode', items: [{ label: '甲', v: 0 }, { label: '乙', v: 1 }] }],
+  time: true,                         // 给 k:'t' 的滑块配一个播放键
+  drag: function (target, x, y, W, H) { /* 拖画布 */ },
+  draw: function (ctx, W, H, s) { /* 画 */ }
+});
+</code></pre>
+
+<p>画布上的字只能用 <code>fillText</code>（公式用 Unicode 近似），排不了 LaTeX。图跟着滚动进入时会长出来。</p>
+<h2>讲义的新语法</h2>
+<p>除了 <code>:::fig</code>，还有五种块，都支持多行：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>渲染成</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>:::derive 标题 | 目标</code></td>
+<td>正文里的推导（去卡片）</td>
+</tr>
+<tr>
+<td><code>:::aside 标题 | 为什么可以跳过</code></td>
+<td>可折叠的「选读」</td>
+</tr>
+<tr>
+<td><code>:::patch 标题</code></td>
+<td>绿色的「即时小补丁」框</td>
+</tr>
+<tr>
+<td><code>:::check 问题</code></td>
+<td>可折叠的问答（答案可含公式、多段、列表）</td>
+</tr>
+<tr>
+<td><code>:::fold 标题</code></td>
+<td>可折叠的普通折叠块</td>
+</tr>
+</tbody></table>
+<p><strong>推导块</strong>是这套讲义降低阅读阻力的主要工具：每一步都写清楚"做了什么"和"凭什么"，但不套卡片，直接排在正文里。</p>
+<pre><code>:::derive 弦的竖直方向：波动方程 | 得到 u_tt 与 u_xx 之间的关系
+@plan 列牛顿第二定律 → 化简 → 取极限
+@sym T=张力, ρ=线密度
+@have 两端张力的竖直分量是 T sinα
+@want 一个只含 u 的偏导数的等式
+@step 竖直方向用牛顿第二定律
+$$T\sin\alpha' - T\sin\alpha = \rho\,\Delta x\,u_{tt}$$
+@why 竖直合力 = 质量 × 加速度
+@step 把正弦换成斜率
+$$T\,\hl{u_x(x+\Delta x,t)}-T\,\hl{u_x(x,t)}=\rho\,\Delta x\,u_{tt}$$
+@why 因为 cosα≈1，所以 sinα≈tanα=u_x
+@guess 除以 Δx 之后左边会变成什么？ | u_x 的差商
+@step 令 Δx → 0
+$$T\,u_{xx}=\rho\,u_{tt}$$
+:::
+</code></pre>
+
+<p>行首前缀各管一件事：<code>@plan</code> 路线图、<code>@sym</code> 符号、<code>@have</code> 手上有什么、<code>@want</code> 要得到什么、<code>@step</code> 动作（后跟公式）、<code>@why</code> 凭什么、<code>@guess</code> 先猜再看（后面跟 <code>| 揭晓</code>）。</p>
+<ul>
+<li><code>{\color{#F4D345}{…}}</code> 标出这一步<strong>变化的部分</strong>，渲染成黄色。</li>
+<li>推导的每一步都能单独提问：点右下角的「问」，再点这一步，引的就是这一步。</li>
+<li>推导默认全部展开，没有逐步播放；「先猜再看」仍是点击揭晓。</li>
+</ul>
+<p><strong>检查有没有跳步</strong>：</p>
+<pre><code>python 工具/lint_jumps.py
+</code></pre>
+
+<p>它报四类问题：两个公式之间没有衔接文字；出现"显然 / 直接验证可知"这类跳步用语；折叠问答没有答案；残留的 <code>\hl</code>。</p>
+<h2>写作上的约定</h2>
+<ul>
+<li>不造词。不给概念起比喻性的名字，数学里叫什么就叫什么。</li>
+<li>符号第一次出现时，说清它指的是什么实物或什么量。</li>
+<li>每一项、每一段积分范围、每一张图的曲线，都要有名字；不用"第三项/右边/这一步"（R9）。</li>
+<li>推导不跳步。要跳的地方，在预备篇里补，或者在这一步明说"这里用到了某某"。</li>
+<li>直觉讲完要说明它在哪失效。</li>
+<li>不写考点、不写易错点、不猜考试。不知道考什么，就不猜。</li>
+<li><strong>先具体后抽象</strong>：机制 → 符号 → 名字。</li>
+<li><strong>每个抽象配一个可以拖的东西</strong>，每个大节至少留一个"你先猜"。</li>
+<li><strong>主线与选读分开</strong>：不是主线的段落折进 <code>:::aside</code>，别让它挡住主线。</li>
+</ul>
+<p><strong>总判据与九条规则（去 AI 味 + 指称落地）见 <a href="docs/%E5%86%99%E4%BD%9C%E8%A7%84%E8%8C%83.md"><code>docs/写作规范.md</code></a>。</strong>
+<strong>把写作规范、撰稿手册、问题链、调研合成一套的入口，见 <a href="docs/%E8%AE%B2%E4%B9%89%E6%92%B0%E5%86%99%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BA%B2.md"><code>docs/讲义撰写经验总纲.md</code></a>。</strong>
+<strong>"讲透了"而不只是"讲完了"的判据、推导块的三层语义（<code>@step</code>/<code>@why</code>/<code>@op</code>/<code>@need</code>）、
+数学对象图谱，也都在那里。</strong>
+<strong>具体怎么写、踩过哪些坑、抄哪段模板，见 <a href="docs/%E6%92%B0%E7%A8%BF%E6%89%8B%E5%86%8C.md"><code>docs/撰稿手册.md</code></a>。</strong></p>
+<p>每一讲都按它写，写完跑：</p>
+<pre><code>python 工具/lint_style.py     # 文风：课件腔、元话语、自评、复述、修订痕迹、正文页码
+python 工具/lint_jumps.py     # 推导跳步
+python 工具/lint_depth.py     # 深度：@why 只是复述、概念全站没解释、小节没配图
+python 工具/lint_refer.py     # 指称：术语首现、推导中段目的、图注点名
+</code></pre>
+
+<p>四个脚本一起跑。脚本只兜底——"这句话带来新信息吗""这一步凭什么成立"只能人读。</p>
+<p><strong>改造其余讲义的具体次序见 <a href="docs/%E6%8E%A8%E5%B9%BF%E6%B8%85%E5%8D%95.md"><code>docs/推广清单.md</code></a>。</strong>
+1.3 是<strong>推导块与交互图</strong>的模板（三套 lint 全过、8 张图逐张核对）；它的<strong>叙述顺序</strong>不是模板——1.3 §2.1 的累次积分换序是全课提问最密集的一处。新的叙述模板见 1.4 样张，待首读验收后推广。</p>
+<h2>就地提问（本地桥）</h2>
+<p>双击 <code>启动.bat</code>，浏览器会自动打开 <code>http://127.0.0.1:8765/</code>。</p>
+<p><strong>怎么问</strong></p>
+<ul>
+<li><strong>鼠标上直接点正文里的某一句，就问这一句。</strong> 点完面板就开在右边，那一句已经替你放进去了，接着写问题就行。公式也是点一下就问公式。</li>
+<li><strong>双击选词照常</strong>：点开面板有 0.28 秒的判定时间，双击选中一个词不会被面板抢走。</li>
+<li><strong>手机/触屏</strong>：轻触文字不劫持（免得看字时误开）。这时用右下角那个「问」胶囊——点它，底部浮出一条提示「点正文任意一处」，再点正文那一句，它就进对话了。</li>
+<li>胶囊在鼠标上也能用：它进入「挑一处」的模式，鼠标移到哪一段，面板里就预览「将引用：……」那一句，点下去即可。<strong>正文和公式在任何时候都不会因为鼠标悬停而变色、描边或变形</strong>——阅读面始终是静止的。</li>
+<li><strong>引的是你点的那一句</strong>（长段落按句切，短段、推导步骤、图和公式引整块）。引错了，点引文下面的「换一处」重来。</li>
+<li>也可以<strong>先选中一段文字再点胶囊</strong>，选中的内容直接进对话，不用再点一次。</li>
+<li>键盘按 <code>?</code>，问屏幕上正对着的那一段。</li>
+<li>面板里只有一个输入框：直接写问题；什么都不写就点发送，等于问「这一段」。不再需要选范围、意图或进度——锚点就是范围，问题里出现「这一讲 / 这一章」时会自动放大上下文。</li>
+<li>回答没有固定开头，直接答你问的那一处；只有问法能理解成两件事时，才会先用一句话说明按哪种理解答。判断偏了，回一句"不是这个"就行。</li>
+<li>可以连续追问；关掉以后，从左侧抽屉 →「对话」翻回来，点条目继续，点面包屑回到原文。</li>
+</ul>
+<p><strong>关于选中文字</strong>：这个功能<strong>不会</strong>因为选中而弹任何东西。浏览器自己的选中菜单（翻译、搜索、朗读）是浏览器提供的，可以在浏览器设置里关掉。</p>
+<p><strong>回答模型：小米 MiMo（关闭深度思考）</strong></p>
+<p><code>工具/ai-config.json</code> 里现在填的是：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>provider</td>
+<td><code>openai</code>（OpenAI 兼容协议）</td>
+</tr>
+<tr>
+<td>base_url</td>
+<td><code>https://api.xiaomimimo.com/v1</code></td>
+</tr>
+<tr>
+<td>model</td>
+<td><code>mimo-v2.6-pro-ultraspeed</code></td>
+</tr>
+<tr>
+<td>thinking</td>
+<td><code>false</code>（关闭深度思考）</td>
+</tr>
+</tbody></table>
+<p>注意域名是 <code>api.xiaomimimo.com</code>。<code>token-plan-cn.xiaomimimo.com</code> 那台对同一个 key 返回 401，别用那个。</p>
+<p>这份文件里存的是本机密钥，已被 <code>.gitignore</code> 排除、不会进版本库。换了机器或 clone 下来之后，
+把 <code>工具/ai-config.example.json</code> 复制成 <code>工具/ai-config.json</code> 再填自己的。</p>
+<p><strong>速度</strong>：<code>thinking: false</code> 时首字实测约 1–3 秒、整段数秒。之前用 <code>mimo-v2.6-pro</code> 且开着思考，首字要 10–30 秒，界面看起来像死了——这是本次重构修掉的主要问题。想要更深的推理，把 <code>thinking</code> 改成 <code>true</code>，并把 <code>model</code> 换成 <code>mimo-v2.6-pro</code>；代价是等 10 秒以上。</p>
+<p>想换别的模型：改这几行就行，任何 OpenAI 兼容端点都可以。把 <code>provider</code> 改成 <code>"none"</code> 则退回「复制提问」——那种模式下点按钮不再发请求，而是把出处、原文、上文、下文、这一讲的先修与未学清单整理成一段，复制到剪贴板。</p>
+<p><code>"mock": true</code> 是演示模式，只验证链路不会真回答。</p>
+<p><strong>直接双击 <code>1.1.html</code> 也能看</strong>：面板会明确显示"没连上本地服务"，按钮变成「复制」，讲义其余部分完全正常。</p>
+<h2>当前进度</h2>
+<p><strong>第 1 章五讲、第 2 章两讲已完成</strong>（正文、推导块、思考问答、交互图），另有 5 篇预备知识。
+逐讲状态、下一步顺序、风险清单都在 <a href="ROADMAP.md"><code>ROADMAP.md</code></a>，本文不重复记。</p>
+<p>技术上值得留在这里的几件事：</p>
+<ul>
+<li>五讲的交互图都是内联 Canvas。1.3 的脉冲反射、1.4 的弱解演化是有限差分数值模拟，
+脚本在各自的 <code>*.figs.js</code> 里。</li>
+<li><code>工具/fig-runtime.js</code> 是公共绘图运行时，<code>工具/fig-math.js</code> 提供带刻度的坐标轴、
+积分区域、箭头、图例与画布上的公式排版（<code>U.mtext</code>）。新图只写 <code>MPDE.fig('f1', {...})</code>。</li>
+<li><strong>1.3 是推导块与交互图的模板</strong>（叙述顺序不是模板）：推导块有 <code>@op</code>（这一步用了哪条
+恒等式）与 <code>@need</code>（用到而读者可能不知道的概念）两层；三张数学对象图（累次积分换序的
+三角区域、解的一族曲线、挂小球的 V 形折角与受力）。</li>
+<li>1.4 已按问题链重写并合并样张（新的开头、§3.3 先解 <span class="tex" data-tex="v-u"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="0" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="5.157ex" height="1.505ex" role="img" focusable="false" viewBox="0 -583 2279.4 665" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.186ex;"><defs><path id="MJX-1-TEX-I-1D463" d="M173 380Q173 405 154 405Q130 405 104 376T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Q21 294 29 316T53 368T97 419T160 441Q202 441 225 417T249 361Q249 344 246 335Q246 329 231 291T200 202T182 113Q182 86 187 69Q200 26 250 26Q287 26 319 60T369 139T398 222T409 277Q409 300 401 317T383 343T365 361T357 383Q357 405 376 424T417 443Q436 443 451 425T467 367Q467 340 455 284T418 159T347 40T241 -11Q177 -11 139 22Q102 54 102 117Q102 148 110 181T151 298Q173 362 173 380Z"></path><path id="MJX-1-TEX-N-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path id="MJX-1-TEX-I-1D462" d="M21 287Q21 295 30 318T55 370T99 420T158 442Q204 442 227 417T250 358Q250 340 216 246T182 105Q182 62 196 45T238 27T291 44T328 78L339 95Q341 99 377 247Q407 367 413 387T427 416Q444 431 463 431Q480 431 488 421T496 402L420 84Q419 79 419 68Q419 43 426 35T447 26Q469 29 482 57T512 145Q514 153 532 153Q551 153 551 144Q550 139 549 130T540 98T523 55T498 17T462 -8Q454 -10 438 -10Q372 -10 347 46Q345 45 336 36T318 21T296 6T267 -6T233 -11Q189 -11 155 7Q103 38 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D463" xlink:href="#MJX-1-TEX-I-1D463"></use></g><g data-mml-node="mo" transform="translate(707.2,0)"><use data-c="2212" xlink:href="#MJX-1-TEX-N-2212"></use></g><g data-mml-node="mi" transform="translate(1707.4,0)"><use data-c="1D462" xlink:href="#MJX-1-TEX-I-1D462"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi><mo>−</mo><mi>u</mi></math></mjx-assistive-mml></mjx-container></span>、哈达玛 lab），不再有第二份正文。</li>
+<li>划词提问已升级为「陪读对话」，规格见 <code>docs/PRD-划词提问.md</code>。图片提问（截图 + 多模态）暂缓。</li>
+</ul>
+<h2>两个技术上的实情</h2>
+<p><strong>公式必须看页图重写。</strong> 课件是 PPT 导出的 PDF，中文能干净抽出，公式不行。直接抽出来的达朗贝尔公式是</p>
+<pre><code>11 ( , ) \[ ( ) ( )\] + ( ) ( ) (3.1.3) 22 x at x at u x t x at x at d a
+</code></pre>
+
+<p>φ、ψ、∫ 全丢了。所以 <code>02-课件整理/</code> 里的每个公式都是对着 <code>03-图/pages/</code> 的页面图核过的。</p>
+<p><strong>页图要绕两道。</strong> 命令行工具 <code>workbuddy-pdf</code> 整份渲染到第 8 页会中断，拆成单页后仍有少数页段错误（1.1 缺 5 页，1.2 缺 12 页）。缺的页用 <code>工具/render_pdfjs.py</code> 补——它启动一个本地服务，用浏览器里的 pdf.js 渲染再截图。所以：</p>
+<ul>
+<li><code>工具/render.sh ch1-1.2</code> —— 批量渲染，快，但个别页会失败</li>
+<li><code>工具/render_pdfjs.py ch1-1.2 31 32 33</code> —— 补齐失败页，慢一点，但稳</li>
+</ul>
+<p>两个都跑完，<code>03-图/pages/&lt;讲&gt;/</code> 里应该是完整的一整套。</p>
+</main>
+
+
+
+
+</body></html>

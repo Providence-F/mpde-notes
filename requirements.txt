@@ -1,0 +1,6 @@
+# 构建期依赖。只装这一个：公式在构建时用 Chromium 渲染成 SVG 写进页面。
+#   pip install -r requirements.txt
+#   python -m playwright install chromium
+#
+# 注意：必须用 Python 3.12（见 AGENTS.md「命令」）。PATH 上的 3.13 没装这些包。
+playwright>=1.40,<2

@@ -1,0 +1,11 @@
+{
+  "_说明": "复制成 工具/ai-config.json 后填自己的 key。真配置已被 .gitignore 排除，不会进库。provider=none 时页面只能「复制提问」。",
+  "provider": "none",
+  "mock": false,
+  "base_url": "https://api.example.com/v1",
+  "api_key": "sk-填入你自己的",
+  "model": "填入模型名",
+  "thinking": false,
+  "temperature": 0.3,
+  "timeout": 25
+}

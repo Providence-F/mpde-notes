@@ -1,0 +1,19 @@
+# 换行一律 LF（含 .sh / .py / .md / .js），只有 Windows 批处理用 CRLF。
+# 本仓库同时设了 core.autocrlf=false，避免 PortableGit 的系统级 autocrlf=true 把 .sh 签出成 CRLF。
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sh  text eol=lf
+
+# 二进制
+*.pdf binary
+*.png binary
+*.jpg binary
+
+# 生成物标记：这些 HTML 由 工具/build.py 产出，手改会被下次构建覆盖。
+# 标记不影响 git 行为，只影响审阅时是否折叠 diff。
+index.html            linguist-generated
+README.html           linguist-generated
+00-预备/*.html         linguist-generated
+01-讲义/**/*.html      linguist-generated
+02-课件整理/**/*.html   linguist-generated
+docs/样张-1.4-哈达玛.html linguist-generated

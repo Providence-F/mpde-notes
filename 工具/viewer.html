@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="/vendor/pdf.min.js"></script>
+<script>
+  // 用 pdf.js 把指定页渲染到 canvas，供 playwright 截图。
+  // 用途：workbuddy-pdf 的 -f png 在部分页会段错误，这里是备用渲染器。
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdf.worker.min.js';
+  const q = new URLSearchParams(location.search);
+  const file = q.get('f');
+  const pageNo = parseInt(q.get('p'), 10);
+  const dpi = parseFloat(q.get('dpi') || '200');
+
+  (async () => {
+    try {
+      const pdf = await pdfjsLib.getDocument({ url: file, cMapPacked: true }).promise;
+      const page = await pdf.getPage(pageNo);
+      const vp = page.getViewport({ scale: dpi / 72 });
+      const c = document.getElementById('c');
+      c.width = Math.round(vp.width);
+      c.height = Math.round(vp.height);
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      window.__done = 'ok';
+    } catch (e) {
+      window.__err = String(e);
+      window.__done = 'err';
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* 全站唯一设计令牌。构建期内联（页面不 <link>），保证单文件离线可用。 */
+:root {
+  /* 底色：从低到高只分四级，靠发丝线分层，不靠阴影 */
+  --bg:#0d1015;
+  --bg-elev:#12171f;
+  --surface:#161c25;
+  --surface-2:#0a0d12;
+  --line:#1e2631;
+  --line-strong:#2a3442;
+
+  /* 文字 */
+  --ink:#e9edf2;
+  --ink-2:#c2cbd7;
+  --muted:#8b96a6;
+  --dim:#5b6675;
+
+  /* 强调：青只给交互，黄只给先猜，绿只给补丁，红只给错误 */
+  --accent:#58C4DD;
+  --accent-soft:rgba(88,196,221,.10);
+  --focus:rgba(88,196,221,.45);
+  --warn:#F4D345;
+  --ok:#83C167;
+  --danger:#e08a8a;
+
+  /* 字体 */
+  --font-ui:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --fs-xs:11.5px;
+  --fs-sm:12.5px;
+  --fs-ui:13.5px;
+  --lh-ui:1.75;
+  --fs-read:17px;
+  --lh-read:1.95;
+  --fs-home:16px;
+  --lh-home:1.75;
+
+  /* 间距（4 的倍数） */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
+
+  /* 圆角 */
+  --r-sm:6px; --r-md:8px; --r-lg:12px;
+
+  /* 阴影：正文区不用，只有浮层 */
+  --sh-panel:0 20px 48px rgba(0,0,0,.55);
+  --sh-sheet:0 -12px 40px rgba(0,0,0,.5);
+
+  /* 动效 */
+  --e1:160ms cubic-bezier(.2,.6,.2,1);
+  --e2:240ms cubic-bezier(.2,.6,.2,1);
+}
+@media (prefers-reduced-motion:reduce) {
+  :root { --e1:0ms; --e2:0ms; }
+}
+
+* { box-sizing:border-box; }
+html { background:var(--bg); }
+::selection { background:rgba(88,196,221,.28); }
+:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+
+/* Chrome/Edge 用 webkit 伪元素；Firefox 只能用标准属性。
+   两者不能同时写：写了 scrollbar-color，Chrome 会忽略 ::-webkit-scrollbar。 */
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:#232c39; border-radius:6px;
+  border:3px solid transparent; background-clip:padding-box; }
+::-webkit-scrollbar-thumb:hover { background:#38465a; background-clip:padding-box; }
+::-webkit-scrollbar-corner { background:transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width:thin; scrollbar-color:#232c39 transparent; }
+}
