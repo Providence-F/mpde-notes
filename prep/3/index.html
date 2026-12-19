@@ -1,0 +1,2196 @@
+<!doctype html>
+<html lang="zh-CN" data-page="reading" data-root="../../" data-font="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>预备 · 微元法：取一小段，再让它缩回去 · 数学物理方程</title>
+<meta name="description" content="微元法：取一小段，再让它缩回去：数学物理方程自学讲义，含交互图、推导与自测。">
+<meta name="theme-color" content="#F6F2EA">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>/* ==========================================================================
+   mpde — 数学物理方程讲义
+   Design system: warm paper, ink-blue accent, editorial three-column reading desk.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --paper: #F5F1E8;
+  --paper-2: #EFE9DD;
+  --sheet: #FCFAF5;
+  --sheet-2: #F5F0E6;
+  --ink: #1B2430;
+  --ink-2: #374351;
+  --muted: #697482;
+  --faint: #8E97A2;
+  --line: #E4DDCF;
+  --line-2: #D2C8B5;
+  --accent: #175C7E;
+  --accent-2: #0F4662;
+  --accent-soft: rgba(23, 92, 126, .075);
+  --accent-line: rgba(23, 92, 126, .27);
+  --accent-line-2: rgba(23, 92, 126, .5);
+  --amber: #9E6519;
+  --amber-soft: #FAF3E4;
+  --amber-line: #E6D2AC;
+  --sage: #2C7657;
+  --sage-soft: #EEF5F1;
+  --sage-line: #C7DFD2;
+  --on-accent: #FFFFFF;
+  --lab-ink: #1B2430;
+  --lab-muted: #697482;
+  --lab-line: #E5DED0;
+  --shadow-1: 0 1px 2px rgba(27, 36, 48, .04), 0 18px 40px -26px rgba(27, 36, 48, .28);
+  --shadow-2: 0 30px 80px -28px rgba(13, 25, 38, .42);
+  /* System CJK serif stack: zero webfont bytes, zero font-swap layout shift. */
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-body: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --font-ui: "Inter", "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "SFMono-Regular", monospace;
+  --fs-read: 17.5px;
+  --rail-w: 288px;
+  --toc-w: 236px;
+  --top-h: 60px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+html[data-font="0"] { --fs-read: 16px; }
+html[data-font="1"] { --fs-read: 17.5px; }
+html[data-font="2"] { --fs-read: 19.5px; }
+html[data-font="3"] { --fs-read: 21.5px; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10161D;
+  --paper-2: #0B1117;
+  --sheet: #141C25;
+  --sheet-2: #1A242F;
+  --ink: #EAE5D9;
+  --ink-2: #C7C2B7;
+  --muted: #929CA8;
+  --faint: #6E7A87;
+  --line: #25313E;
+  --line-2: #364555;
+  --accent: #78B9DA;
+  --accent-2: #9ACDE6;
+  --accent-soft: rgba(120, 185, 218, .11);
+  --accent-line: rgba(120, 185, 218, .3);
+  --accent-line-2: rgba(120, 185, 218, .55);
+  --amber: #DFA955;
+  --amber-soft: #261F13;
+  --amber-line: #4A3A20;
+  --sage: #7EC2A1;
+  --sage-soft: #13251E;
+  --sage-line: #26483B;
+  --on-accent: #0C161F;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 44px -24px rgba(0, 0, 0, .7);
+  --shadow-2: 0 34px 90px -30px rgba(0, 0, 0, .8);
+}
+
+* { box-sizing: border-box; }
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: rgba(23, 92, 126, .2); }
+html[data-theme="dark"] ::selection { background: rgba(120, 185, 218, .28); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+img, svg { max-width: 100%; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, details { margin-top: 0; }
+::selection { background: rgba(23, 92, 126, .2); }
+
+/* Firefox / non-webkit scrollbars */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--faint); background-clip: padding-box; }
+
+[id] { scroll-margin-top: calc(var(--top-h) + 26px); }
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.math-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  transition: top .15s;
+}
+.skip-link:focus { top: 12px; }
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.45;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+html[data-theme="dark"] kbd { background: var(--sheet-2); }
+
+/* ==========================================================================
+   Brand
+   ========================================================================== */
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); }
+.brand-mark { width: 36px; height: 36px; flex: none; color: var(--accent); }
+.brand-mark svg { display: block; width: 100%; height: 100%; }
+.brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.brand-text strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.brand-text small {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  color: var(--muted);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Reading desk: rail / topbar / article / toc
+   ========================================================================== */
+body.is-reading { background: var(--sheet); overflow-x: clip; }
+body.is-home { overflow-x: clip; }
+.reading-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: 90;
+  pointer-events: none;
+}
+.reading-progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.rail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rail-w);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-2);
+  border-right: 1px solid var(--line);
+}
+.rail-head { flex: none; padding: 22px 22px 16px; border-bottom: 1px solid var(--line); }
+.rail-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color .15s var(--ease), color .15s var(--ease);
+}
+.rail-search:hover { border-color: var(--line-2); color: var(--ink-2); }
+.rail-search .icon { width: 15px; height: 15px; }
+.rail-search kbd { margin-left: auto; }
+.rail-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 14px 20px; }
+.rail-close {
+  display: none;
+  position: absolute;
+  right: 12px;
+  top: 16px;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--muted);
+  cursor: pointer;
+}
+.rail-close .icon { width: 16px; height: 16px; }
+.rail-foot { flex: none; padding: 14px 22px 18px; border-top: 1px solid var(--line); }
+.rail-prog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+.rail-prog-top b { color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.rail-bar { margin-top: 9px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.rail-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--accent); transition: width .3s var(--ease); }
+
+.r-chapter { margin-top: 14px; }
+.r-ch-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  transition: color .15s var(--ease);
+}
+a.r-ch-head:hover { color: var(--ink); }
+.r-chapter.is-current .r-ch-head { color: var(--ink-2); }
+.r-ch-no {
+  flex: none;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.r-chapter.is-current .r-ch-no { color: var(--accent); }
+.r-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.r-list li { margin: 0; }
+.r-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 1px 0;
+  padding: 7px 10px 7px 28px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+a.r-item:hover { background: rgba(27, 36, 48, .045); color: var(--ink); }
+html[data-theme="dark"] a.r-item:hover { background: rgba(255, 255, 255, .05); }
+.r-item.is-current {
+  background: var(--sheet);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(27, 36, 48, .05);
+}
+.r-item.is-current::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.r-item-no {
+  flex: none;
+  width: 24px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  color: var(--faint);
+}
+.r-item.is-current .r-item-no { color: var(--accent); }
+.r-item-title { flex: 1; min-width: 0; }
+.r-item-mark {
+  display: none;
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--sage);
+  border-radius: 50%;
+  background: var(--sage-soft);
+}
+.r-item.is-done .r-item-mark { display: block; }
+.r-item.is-done .r-item-mark::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  width: 4px;
+  height: 6px;
+  border-right: 1.5px solid var(--sage);
+  border-bottom: 1.5px solid var(--sage);
+  transform: rotate(40deg);
+}
+.r-prep { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); }
+.r-ch-head--static { cursor: default; }
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: var(--rail-w);
+  right: 0;
+  height: var(--top-h);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  background: var(--sheet);
+  background: color-mix(in srgb, var(--sheet) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+.tb-btn:hover { background: var(--sheet-2); color: var(--ink); }
+.tb-menu { display: none; }
+.tb-crumbs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tb-crumbs a { transition: color .15s; }
+.tb-crumbs a:hover { color: var(--accent); }
+.tb-sep { color: var(--faint); }
+.tb-cur { color: var(--ink-2); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.tb-tools { flex: none; display: flex; align-items: center; gap: 2px; }
+.tb-search-btn kbd { margin-left: 2px; }
+.tb-aa { font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+.tb-pop-wrap { position: relative; }
+.tb-pop {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  z-index: 70;
+  min-width: 238px;
+  padding: 12px 14px 14px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-2);
+}
+.tb-pop-k {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--faint);
+}
+.font-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.font-seg button {
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--sheet);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.font-seg button:hover { border-color: var(--line-2); color: var(--ink); }
+.font-seg button.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.tb-theme .ic-sun { display: none; }
+html[data-theme="dark"] .tb-theme .ic-sun { display: block; }
+html[data-theme="dark"] .tb-theme .ic-moon { display: none; }
+.tb-focus[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+
+.shell {
+  padding-left: var(--rail-w);
+  padding-right: var(--toc-w);
+  padding-top: var(--top-h);
+  min-height: 100vh;
+}
+.article { max-width: 824px; margin: 0 auto; padding: 54px 46px 128px; }
+
+html.focus-mode { --rail-w: 0px !important; --toc-w: 0px !important; }
+html.focus-mode .rail, html.focus-mode .toc { display: none !important; }
+html.focus-mode .tb-menu { display: none !important; }
+
+/* right table of contents */
+.toc {
+  position: fixed;
+  right: 0;
+  top: var(--top-h);
+  bottom: 0;
+  width: var(--toc-w);
+  z-index: 40;
+  background: var(--sheet);
+  border-left: 1px solid var(--line);
+}
+.toc-inner { height: 100%; display: flex; flex-direction: column; padding: 30px 18px 20px 22px; }
+.toc-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.toc-kicker { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: .16em; color: var(--faint); }
+.toc-meta { font-family: var(--font-ui); font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 2px 14px 0;
+  scrollbar-width: none;
+}
+.toc-nav::-webkit-scrollbar { width: 0; height: 0; }
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 7px 0 7px 11px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.58;
+  transition: color .15s var(--ease), border-color .15s var(--ease);
+}
+.toc-link:hover { color: var(--ink-2); }
+.toc-link.is-active { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+.toc-no {
+  flex: none;
+  width: 21px;
+  padding-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
+  color: var(--faint);
+}
+.toc-link.is-active .toc-no { color: var(--accent); }
+.toc-link--app, .toc-link--end { margin-top: 7px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.toc-link--app .toc-no, .toc-link--end .toc-no { color: var(--faint); }
+.toc-progress {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.toc-ring { position: relative; flex: none; width: 44px; height: 44px; }
+.toc-ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--line); stroke-width: 3; }
+.ring-fg { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset .2s linear; }
+.toc-ring b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.toc-prog-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.toc-prog-k { font-family: var(--font-ui); font-size: 10.5px; letter-spacing: .1em; color: var(--faint); }
+.toc-prog-v { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+
+/* ==========================================================================
+   Article typography
+   ========================================================================== */
+.lec-head { margin-bottom: 4px; }
+.lec-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: .07em;
+  color: var(--muted);
+}
+.kicker-bar { width: 28px; height: 1px; background: var(--accent); opacity: .8; flex: none; }
+.lec-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .12em .32em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 1.7rem + 1.5vw, 3.3rem);
+  line-height: 1.25;
+  letter-spacing: -.014em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lec-num {
+  flex: none;
+  padding-right: .42em;
+  border-right: 1px solid var(--line-2);
+  font-size: .52em;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: .005em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lec-name { min-width: 0; }
+.lec-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 20px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+.lec-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.lec-meta .icon { width: 15px; height: 15px; color: var(--faint); }
+.lede {
+  margin-top: 34px;
+  padding: 4px 0 4px 24px;
+  border-left: 2px solid var(--accent);
+  font-size: calc(var(--fs-read) * 1.07);
+  font-weight: 500;
+  line-height: 1.92;
+  color: var(--ink-2);
+  letter-spacing: .012em;
+}
+.lede p { margin: 0 0 .9em; }
+.lede p:last-child { margin-bottom: 0; }
+.lede ul, .lede ol { margin: 1em 0; padding-left: 1.5em; }
+.lede li { margin: .45em 0; padding-left: .1em; }
+.lede li::marker { color: var(--accent); font-family: var(--font-ui); font-size: .9em; font-weight: 600; }
+.lede strong { color: var(--ink); font-weight: 700; }
+.lede .math-block { margin: 1.05em 0; }
+
+.lecture-body {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: var(--fs-read);
+  line-height: 1.94;
+  color: var(--ink);
+  letter-spacing: .012em;
+}
+.lecture-body p { margin: 1.12em 0; }
+.lecture-body strong { font-weight: 700; color: var(--ink); }
+.lecture-body em { font-style: italic; }
+.lecture-body a:not(.pager-link):not(.lab-btn):not(.ctl-play) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.lecture-body sup, .lecture-body sub { line-height: 0; }
+.lecture-body code {
+  padding: .1em .4em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--sheet-2);
+  font-family: var(--font-mono);
+  font-size: .84em;
+}
+.lecture-body hr { margin: 2.6em 0; border: 0; border-top: 1px solid var(--line); }
+
+/* formulas — no hover state, on purpose */
+.math-block {
+  margin: 1.35em 0;
+  padding: .12em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+  line-height: 1;
+  scrollbar-width: thin;
+}
+.math-block svg.m-d { display: inline-block; vertical-align: middle; max-width: none; }
+svg.m-i { overflow: visible; max-width: 100%; }
+g[data-mml-node="merror"] { fill: #B42318; stroke: #B42318; }
+
+/* sections */
+.sec { position: relative; margin-top: 4.3rem; }
+.sec::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 2px;
+  z-index: 1;
+  background: var(--accent);
+}
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 1.45rem;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-2);
+  font-family: var(--font-display);
+  font-size: 1.72em;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -.008em;
+  color: var(--ink);
+}
+.sec-num {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: .58em;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.sec-name { flex: 1; min-width: 0; }
+.sec-anchor {
+  flex: none;
+  padding-top: .45em;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: .46em;
+  color: var(--faint);
+  opacity: .45;
+  text-decoration: none;
+}
+.sec-body { min-width: 0; }
+.subhead {
+  display: flex;
+  align-items: baseline;
+  gap: .65em;
+  margin: 2.5em 0 .8em;
+  font-family: var(--font-display);
+  font-size: 1.26em;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.003em;
+  color: var(--ink);
+}
+.sub-num {
+  flex: none;
+  padding: .16em .48em .2em;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: .62em;
+  font-weight: 700;
+  letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sub-text { flex: 1; min-width: 0; }
+.lecture-body h4 {
+  margin: 1.8em 0 .6em;
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lecture-body ul, .lecture-body ol { margin: 1.1em 0; padding-left: 1.45em; }
+.lecture-body li { margin: .5em 0; padding-left: .18em; }
+.lecture-body li::marker { color: var(--accent); }
+.lecture-body ol > li::marker { font-family: var(--font-ui); font-size: .88em; font-variant-numeric: tabular-nums; font-weight: 600; }
+.lecture-body li > p { margin: .45em 0; }
+.lecture-body li > ul, .lecture-body li > ol { margin: .35em 0; }
+
+/* tables */
+.table-wrap {
+  margin: 1.9em 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+}
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: .88em; line-height: 1.72; }
+.table-wrap th, .table-wrap td {
+  padding: 11px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.table-wrap thead th {
+  background: var(--sheet-2);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: .92em;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+.table-wrap td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
+.table-wrap .math-block { margin: .35em 0; text-align: left; }
+
+/* in-body blockquote = a highlighted statement */
+.insight {
+  margin: 1.9em 0;
+  padding: 18px 22px 18px 24px;
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--sheet-2);
+  color: var(--ink-2);
+  font-size: .97em;
+  line-height: 1.88;
+}
+.insight p { margin: .55em 0; color: var(--ink-2); }
+.insight p:first-child { margin-top: 0; }
+.insight p:last-child { margin-bottom: 0; }
+.insight strong { color: var(--ink); }
+.insight .math-block { margin: .85em 0; }
+
+/* ==========================================================================
+   Derivation
+   ========================================================================== */
+.derive {
+  margin: 2.5em 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sheet);
+}
+.derive-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--sheet-2);
+}
+.derive-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  margin-top: 3px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.4;
+}
+.derive-titles { min-width: 0; }
+.derive-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.13em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  letter-spacing: -.002em;
+}
+.derive-title p { margin: 0; }
+.derive-goal { margin: 5px 0 0; font-size: .86em; line-height: 1.72; color: var(--muted); }
+.derive-goal p { margin: 0; }
+
+.derive-setup {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 4px 24px 12px;
+  background: var(--sheet-2);
+  border-bottom: 1px solid var(--line);
+}
+.setup-item {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.setup-item:last-child { border-bottom: 0; }
+.setup-k {
+  flex: none;
+  width: 50px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.setup-have .setup-k, .setup-want .setup-k { color: var(--sage); }
+.setup-v { flex: 1; min-width: 0; font-size: .88em; line-height: 1.8; color: var(--ink-2); }
+.setup-v p { margin: 0; }
+.setup-v .math-block { margin: .38em 0; }
+
+.derive-steps { list-style: none; margin: 0; padding: 6px 24px 14px; }
+.dstep { position: relative; padding: 18px 0 18px 46px; border-bottom: 1px dashed var(--line); }
+.dstep:last-child { border-bottom: 0; padding-bottom: 8px; }
+.dstep::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 46px;
+  bottom: -18px;
+  width: 1px;
+  background: var(--line);
+}
+.dstep:last-child::before { display: none; }
+.dstep-no {
+  position: absolute;
+  left: 0;
+  top: 17px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+}
+.dstep-act { margin: 0; padding-top: 1px; font-size: 1em; font-weight: 650; line-height: 1.75; color: var(--ink); }
+.dstep-act p { margin: 0; }
+.dstep-body { margin-top: .05em; }
+.dstep-note { margin: .65em 0; font-size: .94em; line-height: 1.85; color: var(--ink-2); }
+.dstep .math-block { margin: .82em 0; }
+.dstep-body > .math-block:first-child { margin-top: .7em; }
+
+.dnote {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 12px 0 2px;
+  padding: 10px 13px 10px 14px;
+  border-left: 2px solid var(--line-2);
+  border-radius: 0 8px 8px 0;
+  background: var(--sheet-2);
+  font-size: .88em;
+  line-height: 1.8;
+}
+.dnote-k {
+  flex: none;
+  width: 70px;
+  padding-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.dnote-v { flex: 1; min-width: 0; color: var(--ink-2); }
+.dnote-v p { margin: 0 0 .4em; }
+.dnote-v p:last-child { margin-bottom: 0; }
+.dnote-v .math-block { margin: .5em 0; text-align: left; }
+.dnote-op { border-left-color: var(--accent); background: var(--accent-soft); }
+.dnote-op .dnote-k { color: var(--accent); }
+.dnote-need { border-left-color: var(--sage); background: var(--sage-soft); }
+.dnote-need .dnote-k { color: var(--sage); }
+.dnote-name { font-weight: 600; color: var(--ink); }
+
+.dguess {
+  list-style: none;
+  margin: 14px 0 8px;
+  padding: 15px 18px 14px;
+  border: 1px solid var(--amber-line);
+  border-radius: 10px;
+  background: var(--amber-soft);
+}
+.dguess-q { display: flex; align-items: baseline; gap: 12px; }
+.dguess-k {
+  flex: none;
+  width: 70px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--amber);
+  white-space: nowrap;
+}
+.dguess-v { flex: 1; min-width: 0; font-size: .94em; font-weight: 500; line-height: 1.8; color: var(--ink); }
+.dguess-v p { margin: 0; }
+.dguess-a { margin: 10px 0 0 82px; }
+.dguess-a summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--amber);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.dguess-a summary::-webkit-details-marker { display: none; }
+.dguess-a summary::before { content: "+"; font-size: 15px; line-height: 1; font-weight: 500; }
+.dguess-a[open] summary::before { content: "−"; }
+.dguess-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--amber-line); font-size: .92em; line-height: 1.82; color: var(--ink-2); }
+.dguess-body p { margin: .4em 0; }
+.dguess-body p:first-child { margin-top: 0; }
+.dguess-body p:last-child { margin-bottom: 0; }
+.dguess-body .math-block { margin: .6em 0; }
+
+/* ==========================================================================
+   Quiz (:::check), notes (:::aside / :::fold), patch
+   ========================================================================== */
+.quiz {
+  margin: 1.9em 0;
+  border: 1px solid var(--amber-line);
+  border-radius: 12px;
+  background: var(--amber-soft);
+}
+.quiz-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 18px 15px 16px;
+  list-style: none;
+  cursor: pointer;
+}
+.quiz-summary::-webkit-details-marker { display: none; }
+.quiz-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  margin-top: 1px;
+  border: 1px solid var(--amber-line);
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+.quiz-q { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.quiz-q-text { font-size: .96em; font-weight: 600; line-height: 1.72; color: var(--ink); }
+.quiz-q-text p { margin: 0; }
+.quiz-hint { font-size: .82em; font-weight: 400; line-height: 1.65; color: var(--muted); }
+.quiz-chev { position: relative; flex: none; width: 18px; height: 18px; margin-top: 5px; color: var(--amber); }
+.quiz-chev::before, .quiz-chev::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform .2s var(--ease);
+}
+.quiz-chev::before { transform: translate(-50%, -50%); }
+.quiz-chev::after { transform: translate(-50%, -50%) rotate(90deg); }
+.quiz[open] > .quiz-summary .quiz-chev::after { transform: translate(-50%, -50%) rotate(0deg); }
+.quiz-a { padding: 0 18px 16px 51px; }
+.quiz-a-in {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 13px;
+  border-top: 1px dashed var(--amber-line);
+}
+.quiz-a-label {
+  flex: none;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--amber);
+  white-space: nowrap;
+}
+.quiz-a-text { flex: 1; min-width: 0; font-size: .93em; line-height: 1.85; color: var(--ink-2); overflow-x: auto; }
+.quiz-a-text > :first-child { margin-top: 0; }
+.quiz-a-text > :last-child { margin-bottom: 0; }
+.quiz-a-text p { margin: .5em 0; }
+.quiz-a-text .math-block { margin: .65em 0; }
+.quiz-a-text ul, .quiz-a-text ol { margin: .5em 0; padding-left: 1.4em; }
+
+.note {
+  margin: 1.9em 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sheet-2);
+}
+.note-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  list-style: none;
+  cursor: pointer;
+}
+.note-summary::-webkit-details-marker { display: none; }
+.note-tag {
+  flex: none;
+  margin-top: 2px;
+  padding: 3px 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  background: var(--sheet);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.note-fold .note-tag { color: var(--muted); }
+.note-head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.note-title { font-size: .94em; font-weight: 600; line-height: 1.7; color: var(--ink-2); }
+.note-title p { margin: 0; }
+.note-sub { font-size: .82em; line-height: 1.65; color: var(--muted); }
+.note-chev {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 7px 3px 0 4px;
+  border-right: 1.5px solid var(--faint);
+  border-bottom: 1.5px solid var(--faint);
+  transform: rotate(45deg);
+  transition: transform .2s var(--ease);
+}
+details[open] > summary .note-chev { transform: rotate(-135deg); margin-top: 11px; }
+.note-body {
+  margin: 0 20px;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--line);
+  font-size: .93em;
+  line-height: 1.86;
+}
+.note-body > :first-child { margin-top: 0; }
+.note-body > :last-child { margin-bottom: 0; }
+.note-body p { margin: .65em 0; }
+.note-body .math-block { margin: .8em 0; }
+
+.patch {
+  margin: 1.9em 0;
+  padding: 15px 20px 16px;
+  border: 1px solid var(--sage-line);
+  border-left: 3px solid var(--sage);
+  border-radius: 0 12px 12px 0;
+  background: var(--sage-soft);
+}
+.patch-head { display: flex; align-items: baseline; gap: 10px; }
+.patch-tag {
+  flex: none;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--sage);
+  white-space: nowrap;
+}
+.patch-titles { min-width: 0; }
+.patch-title { margin: 0; font-size: .95em; font-weight: 650; line-height: 1.7; color: var(--ink); }
+.patch-sub { margin: 2px 0 0; font-size: .84em; line-height: 1.65; color: var(--muted); }
+.patch-body { margin-top: 8px; font-size: .93em; line-height: 1.85; color: var(--ink-2); }
+.patch-body p { margin: .45em 0; }
+.patch-body .math-block { margin: .7em 0; }
+
+/* ==========================================================================
+   Appendix, endnote, pager, footer
+   ========================================================================== */
+.appendix { margin-top: 4.3rem; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
+.appendix-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 2px;
+  list-style: none;
+  cursor: pointer;
+}
+.appendix-summary::-webkit-details-marker { display: none; }
+.appendix-kicker { flex: none; font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: .14em; color: var(--accent); }
+.appendix-title { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 1.18em; font-weight: 700; color: var(--ink-2); }
+.appendix-hint { flex: none; font-family: var(--font-ui); font-size: 11.5px; color: var(--muted); }
+.appendix-close { display: none; }
+.appendix[open] .appendix-open { display: none; }
+.appendix[open] .appendix-close { display: inline; }
+.appendix-body { padding: 2px 0 24px; font-size: .92em; }
+.appendix-body .table-wrap { margin-top: 0; }
+
+.endnote {
+  margin-top: 4.6rem;
+  padding: 26px 28px 24px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 4px 4px 14px 14px;
+  background: var(--sheet-2);
+}
+.endnote::before { display: none; }
+.endnote-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 .95em;
+  font-family: var(--font-display);
+  font-size: 1.34em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.endnote-kicker { flex: none; font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: .14em; color: var(--accent); }
+.endnote-text { flex: 1; min-width: 0; }
+.endnote .sec-body { font-size: .96em; }
+.endnote .sec-body > :first-child { margin-top: 0; }
+.endnote .sec-body > :last-child { margin-bottom: 0; }
+.endnote ol { padding-left: 1.4em; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 56px; }
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 19px 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sheet);
+  transition: border-color .18s var(--ease), background .18s var(--ease);
+}
+.pager-link:hover { border-color: var(--accent-line); background: var(--sheet-2); }
+.pager-next { align-items: flex-end; text-align: right; }
+.pager-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  letter-spacing: .07em;
+  color: var(--muted);
+}
+.pager-link:hover .pager-dir { color: var(--accent); }
+.pager-dir .icon { width: 15px; height: 15px; }
+.pager-main { display: flex; flex-direction: column; gap: 4px; }
+.pager-next .pager-main { align-items: flex-end; }
+.pager-no { font-family: var(--font-display); font-size: 1.02em; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.pager-title { font-family: var(--font-display); font-size: 1.05em; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.page-foot {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 38px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  letter-spacing: .05em;
+  color: var(--faint);
+}
+.page-foot-dot { opacity: .6; }
+
+/* ==========================================================================
+   Interactive figures (always paper-themed, even in dark mode)
+   ========================================================================== */
+.lab {
+  --ink: #1B2430;
+  --ink-2: #374351;
+  --muted: #697482;
+  --faint: #8E97A2;
+  --line: #E5DED0;
+  --line-2: #D2C8B5;
+  --sheet: #FDFCF9;
+  --sheet-2: #F4EFE5;
+  --accent: #175C7E;
+  --accent-2: #0F4662;
+  --accent-soft: rgba(23, 92, 126, .075);
+  --accent-line: rgba(23, 92, 126, .27);
+  --accent-line-2: rgba(23, 92, 126, .5);
+  --amber: #9E6519;
+  --amber-soft: #FAF3E4;
+  --amber-line: #E6D2AC;
+  --sage: #2C7657;
+  --sage-soft: #EEF5F1;
+  --sage-line: #C7DFD2;
+  --on-accent: #FFFFFF;
+  position: relative;
+  margin: 2.6em 0;
+  overflow: hidden;
+  border: 1px solid var(--lab-line);
+  border-radius: 16px;
+  background: var(--sheet);
+  color: var(--lab-ink);
+  box-shadow: var(--shadow-1);
+}
+html[data-theme="dark"] .lab { box-shadow: 0 24px 50px -28px rgba(0, 0, 0, .75); }
+.lab-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px 13px;
+}
+.lab-heading { min-width: 0; }
+.lab-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  line-height: 1.5;
+}
+.lab-tag b { font-weight: 700; letter-spacing: .02em; }
+.lab-title {
+  margin: 9px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.18em;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--lab-ink);
+  letter-spacing: -.002em;
+}
+.lab-title p { margin: 0; }
+.lab-tools { flex: none; display: flex; gap: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.lab.is-ready .lab-tools { opacity: 1; pointer-events: auto; }
+.lab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--lab-line);
+  border-radius: 7px;
+  background: var(--sheet-2);
+  color: var(--lab-muted);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.lab-btn:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+.lab-btn .icon { width: 14px; height: 14px; }
+.lab-btn--icon { padding: 0 8px; }
+.lab-stage { position: relative; margin: 0 24px; }
+.lab:not(.is-ready) .lab-stage { aspect-ratio: 1 / var(--lab-ratio, .62); }
+.lab canvas {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  background: #FCFBF8;
+  box-shadow: inset 0 0 0 1px var(--lab-line);
+  cursor: default;
+  touch-action: pan-y;
+}
+.lab canvas.is-dragging { cursor: grabbing; }
+.lab:not(.is-ready) canvas { width: 100%; height: 100%; opacity: 0; }
+.lab-veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 10px;
+  background: #FCFBF8;
+  color: var(--lab-muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: .04em;
+  transition: opacity .25s var(--ease), visibility .25s;
+}
+.lab-veil-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .7; }
+.lab.is-ready .lab-veil { opacity: 0; visibility: hidden; pointer-events: none; }
+.lab-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-radius: 10px;
+  background: #F4EFE5;
+  color: var(--lab-muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+  text-align: center;
+}
+.lab.is-error .lab-veil { display: none; }
+.lab.is-error .lab-fallback { display: flex; }
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  min-height: 30px;
+  margin: 0 24px;
+  padding: 14px 0 4px;
+  font-family: var(--font-ui);
+}
+.lab:not(.is-ready) .lab-controls { display: none; }
+.ctl { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; line-height: 1; color: var(--lab-muted); }
+.ctl-name { white-space: nowrap; color: var(--ink-2); font-size: 11.5px; }
+.ctl-range input[type="range"] {
+  width: 108px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.ctl-val {
+  min-width: 34px;
+  color: var(--lab-muted);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.ctl-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 13px 0 11px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.ctl-play:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.play-ic {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4.5px 0 4.5px 7px;
+  border-color: transparent transparent transparent currentColor;
+}
+.ctl-play.is-playing .play-ic { width: 8px; height: 9px; border: 0; border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 1px; }
+.ctl-check { gap: 6px; cursor: pointer; }
+.ctl-check input { width: 14px; height: 14px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.ctl-check span { color: var(--ink-2); white-space: nowrap; }
+.ctl-group, .fig-btns {
+  display: inline-flex;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--lab-line);
+  border-radius: 7px;
+  background: var(--sheet-2);
+}
+.fig-btns button {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-right: 1px solid var(--lab-line);
+  background: transparent;
+  color: var(--lab-muted);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.fig-btns button:last-child { border-right: 0; }
+.fig-btns button:hover { background: var(--accent-soft); color: var(--accent); }
+.fig-btns button.on { background: var(--accent); color: #FFFFFF; font-weight: 600; }
+.lab-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 12px 24px 0;
+  padding: 13px 0 18px;
+  border-top: 1px dashed var(--lab-line);
+  font-size: 12.5px;
+  line-height: 1.82;
+  color: var(--lab-muted);
+  letter-spacing: .01em;
+}
+.lab-caption-k {
+  flex: none;
+  padding-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+.lab-caption-v { flex: 1; min-width: 0; }
+.lab-caption-v p { margin: 0 0 .5em; }
+.lab-caption-v p:last-child { margin-bottom: 0; }
+.lab-caption-v .math-block { margin: .55em 0; }
+
+/* expanded lab */
+.lab.is-expanded {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 101;
+  width: min(1080px, calc(100vw - 44px));
+  max-height: calc(100vh - 36px);
+  margin: 0;
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow-2);
+}
+html.lab-open, html.lab-open body { overflow: hidden; }
+.lab-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10, 17, 24, .68);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s var(--ease), visibility .2s;
+}
+.lab-scrim.on { opacity: 1; visibility: visible; }
+
+/* ==========================================================================
+   Search palette
+   ========================================================================== */
+.palette { position: fixed; inset: 0; z-index: 140; display: none; }
+.palette.open { display: block; }
+.palette-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 17, 24, .64);
+}
+.palette-box {
+  position: relative;
+  width: min(690px, calc(100vw - 32px));
+  margin: 10vh auto 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sheet);
+  box-shadow: var(--shadow-2);
+}
+.palette-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.palette-bar > .icon { width: 19px; height: 19px; color: var(--faint); }
+.palette-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  letter-spacing: .01em;
+}
+.palette-input::placeholder { color: var(--faint); }
+.palette-input::-webkit-search-cancel-button { display: none; }
+.palette-res { max-height: min(56vh, 480px); overflow-y: auto; padding: 8px; }
+.pal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--ink);
+}
+.pal-item.is-sel { background: var(--accent-soft); }
+.pal-no {
+  flex: none;
+  width: 66px;
+  padding-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pal-no i { margin: 0 3px; font-style: normal; color: var(--faint); }
+.pal-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pal-title { font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.pal-title mark, .pal-sub mark { padding: 0 1px; border-radius: 2px; background: rgba(169, 106, 22, .2); color: inherit; }
+html[data-theme="dark"] .pal-title mark, html[data-theme="dark"] .pal-sub mark { background: rgba(223, 169, 85, .26); }
+.pal-sub {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 12px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+.pal-sub b { font-weight: 600; color: var(--ink-2); }
+.pal-kind {
+  flex: none;
+  margin-top: 2px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--faint);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.pal-empty, .pal-loading { padding: 30px 22px; text-align: center; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.palette-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--sheet-2);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.palette-foot kbd { margin-right: 3px; }
+.palette-count { margin-left: auto; color: var(--faint); }
+html.pal-open, html.pal-open body { overflow: hidden; }
+
+/* ==========================================================================
+   Home page
+   ========================================================================== */
+.home-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 60;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: height .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+}
+.home-nav.is-scrolled {
+  height: 64px;
+  border-bottom-color: var(--line);
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.home-nav-in { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 36px; display: flex; align-items: center; gap: 26px; }
+.home-links { display: flex; align-items: center; gap: 28px; margin-left: auto; font-family: var(--font-ui); font-size: 13.5px; color: var(--ink-2); }
+.home-links a { padding: 6px 0; transition: color .15s; }
+.home-links a:hover { color: var(--accent); }
+.home-tools { display: flex; align-items: center; gap: 8px; }
+.home-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--sheet);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.home-search:hover { border-color: var(--line-2); color: var(--ink-2); }
+.home-search .icon { width: 15px; height: 15px; }
+.home-search kbd { margin-left: 4px; }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 36px; }
+
+.hero { padding: 146px 0 76px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 56px; align-items: center; }
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  color: var(--accent);
+}
+.hero-eyebrow-line { width: 34px; height: 1px; background: var(--accent); opacity: .7; flex: none; }
+.hero-eyebrow-en { margin-left: 2px; padding-left: 12px; border-left: 1px solid var(--line-2); color: var(--faint); font-weight: 500; letter-spacing: .16em; }
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.4rem, 3.1rem + 4.4vw, 6.8rem);
+  line-height: 1.07;
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+.hero-line { display: block; }
+.hero-line--accent { color: var(--accent); }
+.hero-period { margin-left: .02em; font-family: Georgia, "Times New Roman", serif; color: var(--amber); }
+.hero-tagline {
+  max-width: 22em;
+  margin: 30px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, .98rem + .65vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.76;
+  letter-spacing: -.004em;
+  color: var(--ink);
+}
+.hero-lede { max-width: 31em; margin: 15px 0 0; font-size: 15px; line-height: 1.95; letter-spacing: .012em; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+.btn .icon { width: 17px; height: 17px; transition: transform .18s var(--ease); }
+.btn-primary { border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { border-color: var(--accent-2); background: var(--accent-2); }
+.btn-primary:hover .icon { transform: translateX(3px); }
+.btn-ghost { border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); }
+.btn-ghost:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+.btn-ghost .icon { width: 15px; height: 15px; }
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  max-width: 450px;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.hero-stats b { margin-right: 3px; font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hero-art { position: relative; isolation: isolate; }
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 9% -5% -7% 7%;
+  z-index: -1;
+  border-radius: 24px;
+  background: var(--sheet-2);
+  transform: rotate(2.4deg);
+  opacity: .8;
+}
+.hero-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--sheet);
+  box-shadow: var(--shadow-1);
+}
+.hero-svg .hx-text { font-family: var(--font-ui); }
+.hero-svg .hx-mono { font-family: var(--font-mono); }
+.hero-svg .hx-rule path { fill: none; stroke: var(--line); stroke-width: 1; }
+.hero-svg .hx-grid-lines path { fill: none; stroke: var(--line); stroke-width: 1; opacity: .72; }
+.hero-svg .hx-axis { stroke: var(--line-2); stroke-width: 1.2; }
+.hero-svg .hx-dotted { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .65; }
+.hero-svg .hx-dotted-gold { stroke: var(--amber); opacity: .55; }
+.hero-svg .hx-blue { fill: none; stroke: var(--accent); stroke-linecap: round; }
+.hero-svg .hx-gold { fill: none; stroke: var(--amber); stroke-linecap: round; }
+.hero-svg .hx-label text { font-family: var(--font-ui); }
+.hero-svg .hx-label text[font-style="italic"] { font-family: Georgia, "Times New Roman", serif; }
+.hx-pulse-l { animation: hxDriftL 8.5s ease-in-out infinite alternate; }
+.hx-pulse-r { animation: hxDriftR 8.5s ease-in-out infinite alternate; }
+@keyframes hxDriftL { from { transform: translateX(0); } to { transform: translateX(-18px); } }
+@keyframes hxDriftR { from { transform: translateX(0); } to { transform: translateX(18px); } }
+
+.map-sec { padding: 76px 0 96px; border-top: 1px solid var(--line); background: var(--paper); }
+.home-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 38px; }
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: var(--accent);
+}
+.eyebrow--light { color: #9BC7DD; }
+.home-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 1.45vw, 2.75rem);
+  line-height: 1.32;
+  letter-spacing: -.018em;
+  color: var(--ink);
+}
+.home-sec-side { max-width: 370px; padding-bottom: 3px; }
+.home-sec-side p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.85; color: var(--muted); }
+.map-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--sheet);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+.chapters-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.ch-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--sheet);
+  box-shadow: 0 1px 2px rgba(27, 36, 48, .03);
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease);
+}
+.ch-card:hover { border-color: var(--line-2); box-shadow: var(--shadow-1); transform: translateY(-2px); }
+.ch-head { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.ch-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--font-ui); font-size: 11.5px; letter-spacing: .08em; }
+.ch-label { font-weight: 600; color: var(--accent); }
+.ch-range { color: var(--faint); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.ch-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.42rem;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ch-blurb { min-height: 3.6em; margin: 10px 0 0; font-size: 13.5px; line-height: 1.82; color: var(--muted); }
+.ch-list { flex: 1; list-style: none; margin: 10px 0 0; padding: 0; }
+.ch-list li { margin: 0; }
+.lec-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 -8px 0 -4px;
+  padding: 12px 8px 12px 4px;
+  border-radius: 9px;
+  transition: background .15s var(--ease);
+}
+.lec-row:hover { background: var(--accent-soft); }
+.lec-no {
+  flex: none;
+  width: 38px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.lec-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lec-row .lec-title { font-size: 14.5px; font-weight: 600; line-height: 1.55; letter-spacing: .005em; color: var(--ink); }
+.lec-row .lec-meta { margin-top: 0; font-family: var(--font-ui); font-size: 11px; letter-spacing: .03em; color: var(--faint); }
+.lec-flag {
+  display: none;
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.lec-row.is-last .lec-flag { display: inline-block; }
+.lec-state { flex: none; display: flex; align-items: center; color: var(--faint); }
+.lec-arrow { display: inline-flex; transition: transform .16s var(--ease), color .16s var(--ease); }
+.lec-arrow .icon { width: 17px; height: 17px; }
+.lec-row:hover .lec-arrow { color: var(--accent); transform: translateX(3px); }
+.lec-done {
+  display: none;
+  padding: 2px 7px;
+  border: 1px solid var(--sage-line);
+  border-radius: 99px;
+  background: var(--sage-soft);
+  color: var(--sage);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.lec-row.is-done .lec-arrow { display: none; }
+.lec-row.is-done .lec-done { display: inline-block; }
+.ch-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.ch-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet-2);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.prep-sec { position: relative; overflow: hidden; padding: 88px 0; background: #16222D; color: #F1ECE1; }
+html[data-theme="dark"] .prep-sec { background: #0B1218; }
+.prep-sec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 80%);
+  mask-image: linear-gradient(90deg, #000, transparent 80%);
+  pointer-events: none;
+}
+.prep-grid { position: relative; display: grid; grid-template-columns: .82fr 1.18fr; gap: 72px; align-items: start; }
+.prep-head .eyebrow { color: #8FBBD2; }
+.prep-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.6rem + 1.35vw, 2.65rem);
+  line-height: 1.33;
+  letter-spacing: -.016em;
+  color: #F6F2E9;
+}
+.prep-head p { max-width: 30em; margin: 20px 0 0; font-size: 14px; line-height: 1.95; color: rgba(240, 235, 224, .68); }
+.prep-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(246, 242, 233, .32);
+  color: #F6F2E9;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  transition: color .15s, border-color .15s;
+}
+.prep-link:hover { color: #9BC7DD; border-color: #9BC7DD; }
+.prep-link .icon { width: 16px; height: 16px; }
+.prep-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.prep-list li { margin: 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.prep-row { display: flex; align-items: center; gap: 18px; padding: 19px 8px; transition: background .16s var(--ease), padding .16s var(--ease); }
+.prep-row:hover { padding-left: 16px; padding-right: 12px; background: rgba(255, 255, 255, .055); }
+.prep-no { flex: none; width: 30px; font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #9BC7DD; font-variant-numeric: tabular-nums; }
+.prep-main { flex: 1; min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.prep-main b { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: .01em; color: #F6F2E9; }
+.prep-main small { font-family: var(--font-ui); font-size: 11.5px; letter-spacing: .03em; color: rgba(240, 235, 224, .52); }
+.prep-row.is-last .prep-main b::after {
+  content: "上次读到";
+  margin-left: 10px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: #9BC7DD;
+}
+.prep-arrow { flex: none; display: inline-flex; color: rgba(240, 235, 224, .45); transition: transform .16s var(--ease), color .16s var(--ease); }
+.prep-row:hover .prep-arrow { color: #9BC7DD; transform: translateX(3px); }
+.prep-arrow .icon { width: 18px; height: 18px; }
+
+.home-foot { padding: 72px 0 28px; border-top: 1px solid var(--line); background: var(--paper); }
+.foot-grid { display: grid; grid-template-columns: 1.1fr .9fr 1fr; gap: 56px; padding-bottom: 48px; }
+.foot-brand p { max-width: 28em; margin: 18px 0 0; font-size: 13px; line-height: 1.9; color: var(--muted); }
+.foot-k { display: block; margin-bottom: 16px; font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: .14em; color: var(--faint); }
+.foot-col ul { list-style: none; margin: 0; padding: 0; }
+.foot-col li { position: relative; margin: 0 0 11px; padding-left: 14px; font-size: 13px; line-height: 1.82; color: var(--muted); }
+.foot-col li::before { content: ""; position: absolute; left: 0; top: .82em; width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
+.foot-col b { font-weight: 600; color: var(--ink-2); }
+.foot-col kbd { margin: 0 1px; }
+.foot-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  color: var(--faint);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1360px) {
+  :root { --toc-w: 0px; }
+  .toc { display: none; }
+}
+@media (max-width: 1120px) {
+  :root { --rail-w: 0px; }
+  .rail {
+    width: 304px;
+    z-index: 75;
+    transform: translateX(-102%);
+    transition: transform .26s var(--ease);
+    box-shadow: none;
+    visibility: hidden;
+  }
+  html.rail-open .rail { transform: none; visibility: visible; box-shadow: var(--shadow-2); }
+  .rail-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(11, 18, 26, .45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .22s var(--ease), visibility .22s;
+  }
+  html.rail-open .rail-scrim { opacity: 1; visibility: visible; }
+  .rail-close { display: inline-flex; }
+  .tb-menu { display: inline-flex; }
+  .article { padding: 44px 34px 110px; }
+  .hero-grid { gap: 36px; }
+  .prep-grid { gap: 44px; }
+  .foot-grid { gap: 36px; }
+}
+@media (max-width: 920px) {
+  .hero { padding: 120px 0 62px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+  .hero-art { max-width: 620px; }
+  .home-sec-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .home-sec-side { max-width: 560px; }
+  .chapters-grid { grid-template-columns: 1fr; }
+  .ch-blurb { min-height: 0; }
+  .prep-grid { grid-template-columns: 1fr; gap: 36px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+  .home-links { display: none; }
+  .home-tools { margin-left: auto; }
+}
+@media (max-width: 720px) {
+  .wrap, .home-nav-in { padding: 0 22px; }
+  .home-search span { display: none; }
+  .home-search kbd { display: none; }
+  .home-search { padding: 0 10px; }
+  .article { padding: 32px 22px 90px; }
+  .topbar { padding: 0 12px; gap: 4px; }
+  .tb-crumbs { font-size: 12px; gap: 6px; }
+  .tb-search-btn kbd { display: none; }
+  .tb-tools { gap: 0; }
+  .lec-title { font-size: clamp(2rem, 8.5vw, 2.6rem); gap: .1em .28em; }
+  .lec-num { padding-right: .34em; }
+  .lede { padding-left: 18px; margin-top: 26px; }
+  .lecture-body { line-height: 1.9; }
+  .sec { margin-top: 3.4rem; }
+  .sec-head { font-size: 1.45em; gap: 10px; padding-top: 20px; }
+  .derive-head { padding: 16px 16px 14px; gap: 10px; }
+  .derive-setup { grid-template-columns: 1fr; padding: 2px 16px 10px; }
+  .setup-wide { grid-column: auto; }
+  .setup-item { border-bottom: 1px dashed var(--line) !important; }
+  .setup-item:last-child { border-bottom: 0 !important; }
+  .derive-steps { padding: 4px 16px 10px; }
+  .dstep { padding-left: 38px; }
+  .dstep-no { width: 24px; height: 24px; font-size: 9.5px; }
+  .dstep::before { left: 11.5px; }
+  .dnote { flex-direction: column; gap: 3px; }
+  .dnote-k { width: auto; }
+  .dguess-q { flex-direction: column; gap: 4px; }
+  .dguess-k { width: auto; }
+  .dguess-a { margin-left: 0; }
+  .quiz-summary { padding: 13px 14px; gap: 10px; }
+  .quiz-a { padding: 0 14px 14px 14px; }
+  .quiz-a-in { flex-direction: column; gap: 6px; }
+  .note-summary { padding: 12px 14px; gap: 10px; }
+  .note-body { margin: 0 14px; }
+  .lab { margin-left: -4px; margin-right: -4px; border-radius: 14px; }
+  .lab-head { padding: 15px 16px 11px; }
+  .lab-stage { margin: 0 14px; }
+  .lab-controls { margin: 0 14px; gap: 9px 14px; padding-top: 12px; }
+  .lab-caption { margin: 11px 16px 0; padding-bottom: 15px; }
+  .lab.is-expanded { width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
+  .lab.is-expanded .lab-stage { margin: 0 12px; }
+  .pager { grid-template-columns: 1fr; gap: 12px; }
+  .pager-next { align-items: flex-start; text-align: left; }
+  .pager-next .pager-main { align-items: flex-start; }
+  .endnote { padding: 20px 18px; }
+  .appendix-hint { display: none; }
+  .foot-grid { grid-template-columns: 1fr; gap: 30px; }
+  .foot-base { flex-direction: column; gap: 6px; }
+  .palette-box { margin-top: 6vh; }
+  .palette-foot span:not(.palette-count) { display: none; }
+  .palette-count { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  .hero-title { font-size: clamp(3.7rem, 19vw, 5rem); }
+  .hero-eyebrow-en { display: none; }
+  .hero-stats { gap: 8px 20px; }
+  .ch-card { padding: 22px 18px 10px; }
+  .lec-flag { display: none !important; }
+  .lec-row .lec-meta { display: none; }
+  .lab-title { font-size: 1.08em; }
+  .lab-btn span { display: none; }
+  .ctl-range input[type="range"] { width: 92px; }
+  .pal-no { width: 56px; }
+  .pal-kind { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .hx-pulse-l, .hx-pulse-r { animation: none; }
+}
+
+@media print {
+  .rail, .toc, .topbar, .reading-progress, .pager, .page-foot, .home-nav, .lab-tools, .lab-controls, .lab-scrim { display: none !important; }
+  .shell { padding: 0 !important; }
+  .article { max-width: none; padding: 0; }
+  body { background: #fff; }
+  .lab { break-inside: avoid; }
+}
+</style>
+<script>try{if(localStorage.getItem("mpde.theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}onload=function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement("script");s.src="../../assets/app.27ef9dc3.js";document.head.appendChild(s)},{timeout:400})},80)}</script>
+<noscript><style>.lab-veil{display:none!important}.lab-fallback{display:block!important}.fig-c{display:none!important}.tb-menu{display:none!important}</style></noscript>
+</head><body class="is-reading" data-id="3" data-kind="prep" data-label="预备 · 微元法：取一小段，再让它缩回去" data-short="预备 03" data-route="prep/3/" data-runtime="../../assets/fig-runtime.3620c18a.js" data-search="../../assets/search.30cc6d1e.json"><svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1.8 8.3"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a.7.7 0 0 0-.9-.9A9.5 9.5 0 1 0 21 15.4a.7.7 0 0 0-1-.9Z"/></symbol><symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 5H6l6 7-6 7h12"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></symbol><symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 5v7a3 3 0 0 1-3 3H5M10 10l-5 5 5 5"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/></symbol></svg><a class="skip-link" href="#content">跳到正文</a><svg class="math-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><path id="MJX-TEX-I-1D439" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z"></path><path id="MJX-TEX-N-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path id="MJX-TEX-I-1D45A" d="M21 287Q22 293 24 303T36 341T56 388T88 425T132 442T175 435T205 417T221 395T229 376L231 369Q231 367 232 367L243 378Q303 442 384 442Q401 442 415 440T441 433T460 423T475 411T485 398T493 385T497 373T500 364T502 357L510 367Q573 442 659 442Q713 442 746 415T780 336Q780 285 742 178T704 50Q705 36 709 31T724 26Q752 26 776 56T815 138Q818 149 821 151T837 153Q857 153 857 145Q857 144 853 130Q845 101 831 73T785 17T716 -10Q669 -10 648 17T627 73Q627 92 663 193T700 345Q700 404 656 404H651Q565 404 506 303L499 291L466 157Q433 26 428 16Q415 -11 385 -11Q372 -11 364 -4T353 8T350 18Q350 29 384 161L420 307Q423 322 423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 181Q151 335 151 342Q154 357 154 369Q154 405 129 405Q107 405 92 377T69 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-I-1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z"></path><path id="MJX-TEX-N-394" d="M51 0Q46 4 46 7Q46 9 215 357T388 709Q391 716 416 716Q439 716 444 709Q447 705 616 357T786 7Q786 4 781 0H51ZM507 344L384 596L137 92L383 91H630Q630 93 507 344Z"></path><path id="MJX-TEX-I-1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path><path id="MJX-TEX-I-1D446" d="M308 24Q367 24 416 76T466 197Q466 260 414 284Q308 311 278 321T236 341Q176 383 176 462Q176 523 208 573T273 648Q302 673 343 688T407 704H418H425Q521 704 564 640Q565 640 577 653T603 682T623 704Q624 704 627 704T632 705Q645 705 645 698T617 577T585 459T569 456Q549 456 549 465Q549 471 550 475Q550 478 551 494T553 520Q553 554 544 579T526 616T501 641Q465 662 419 662Q362 662 313 616T263 510Q263 480 278 458T319 427Q323 425 389 408T456 390Q490 379 522 342T554 242Q554 216 546 186Q541 164 528 137T492 78T426 18T332 -20Q320 -22 298 -22Q199 -22 144 33L134 44L106 13Q83 -14 78 -18T65 -22Q52 -22 52 -14Q52 -11 110 221Q112 227 130 227H143Q149 221 149 216Q149 214 148 207T144 186T142 153Q144 114 160 87T203 47T255 29T308 24Z"></path><path id="MJX-TEX-I-1D449" d="M52 648Q52 670 65 683H76Q118 680 181 680Q299 680 320 683H330Q336 677 336 674T334 656Q329 641 325 637H304Q282 635 274 635Q245 630 242 620Q242 618 271 369T301 118L374 235Q447 352 520 471T595 594Q599 601 599 609Q599 633 555 637Q537 637 537 648Q537 649 539 661Q542 675 545 679T558 683Q560 683 570 683T604 682T668 681Q737 681 755 683H762Q769 676 769 672Q769 655 760 640Q757 637 743 637Q730 636 719 635T698 630T682 623T670 615T660 608T652 599T645 592L452 282Q272 -9 266 -16Q263 -18 259 -21L241 -22H234Q216 -22 216 -15Q213 -9 177 305Q139 623 138 626Q133 637 76 637H59Q52 642 52 648Z"></path><path id="MJX-TEX-I-1D70C" d="M58 -216Q25 -216 23 -186Q23 -176 73 26T127 234Q143 289 182 341Q252 427 341 441Q343 441 349 441T359 442Q432 442 471 394T510 276Q510 219 486 165T425 74T345 13T266 -10H255H248Q197 -10 165 35L160 41L133 -71Q108 -168 104 -181T92 -202Q76 -216 58 -216ZM424 322Q424 359 407 382T357 405Q322 405 287 376T231 300Q217 269 193 170L176 102Q193 26 260 26Q298 26 334 62Q367 92 389 158T418 266T424 322Z"></path><path id="MJX-TEX-N-2192" d="M56 237T56 250T70 270H835Q719 357 692 493Q692 494 692 496T691 499Q691 511 708 511H711Q720 511 723 510T729 506T732 497T735 481T743 456Q765 389 816 336T935 261Q944 258 944 250Q944 244 939 241T915 231T877 212Q836 186 806 152T761 85T740 35T732 4Q730 -6 727 -8T711 -11Q691 -11 691 0Q691 7 696 25Q728 151 835 230H70Q56 237 56 250Z"></path><path id="MJX-TEX-N-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path><path id="MJX-TEX-I-1D447" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z"></path><path id="MJX-TEX-N-73" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z"></path><path id="MJX-TEX-N-69" d="M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z"></path><path id="MJX-TEX-N-6E" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path id="MJX-TEX-N-2061" d=""></path><path id="MJX-TEX-I-1D6FC" d="M34 156Q34 270 120 356T309 442Q379 442 421 402T478 304Q484 275 485 237V208Q534 282 560 374Q564 388 566 390T582 393Q603 393 603 385Q603 376 594 346T558 261T497 161L486 147L487 123Q489 67 495 47T514 26Q528 28 540 37T557 60Q559 67 562 68T577 70Q597 70 597 62Q597 56 591 43Q579 19 556 5T512 -10H505Q438 -10 414 62L411 69L400 61Q390 53 370 41T325 18T267 -2T203 -11Q124 -11 79 39T34 156ZM208 26Q257 26 306 47T379 90L403 112Q401 255 396 290Q382 405 304 405Q235 405 183 332Q156 292 139 224T121 120Q121 71 146 49T208 26Z"></path><path id="MJX-TEX-V-2032" d="M79 43Q73 43 52 49T30 61Q30 68 85 293T146 528Q161 560 198 560Q218 560 240 545T262 501Q262 496 260 486Q259 479 173 263T84 45T79 43Z"></path><path id="MJX-TEX-N-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path id="MJX-TEX-I-1D462" d="M21 287Q21 295 30 318T55 370T99 420T158 442Q204 442 227 417T250 358Q250 340 216 246T182 105Q182 62 196 45T238 27T291 44T328 78L339 95Q341 99 377 247Q407 367 413 387T427 416Q444 431 463 431Q480 431 488 421T496 402L420 84Q419 79 419 68Q419 43 426 35T447 26Q469 29 482 57T512 145Q514 153 532 153Q551 153 551 144Q550 139 549 130T540 98T523 55T498 17T462 -8Q454 -10 438 -10Q372 -10 347 46Q345 45 336 36T318 21T296 6T267 -6T233 -11Q189 -11 155 7Q103 38 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-I-1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"></path><path id="MJX-TEX-N-2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"></path><path id="MJX-TEX-I-1D715" d="M202 508Q179 508 169 520T158 547Q158 557 164 577T185 624T230 675T301 710L333 715H345Q378 715 384 714Q447 703 489 661T549 568T566 457Q566 362 519 240T402 53Q321 -22 223 -22Q123 -22 73 56Q42 102 42 148V159Q42 276 129 370T322 465Q383 465 414 434T455 367L458 378Q478 461 478 515Q478 603 437 639T344 676Q266 676 223 612Q264 606 264 572Q264 547 246 528T202 508ZM430 306Q430 372 401 400T333 428Q270 428 222 382Q197 354 183 323T150 221Q132 149 132 116Q132 21 232 21Q244 21 250 22Q327 35 374 112Q389 137 409 196T430 306Z"></path><path id="MJX-TEX-N-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path id="MJX-TEX-N-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path id="MJX-TEX-N-5B" d="M118 -250V750H255V710H158V-210H255V-250H118Z"></path><path id="MJX-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-TEX-N-2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path><path id="MJX-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path id="MJX-TEX-N-5D" d="M22 710V750H159V-250H22V-210H119V710H22Z"></path><path id="MJX-TEX-I-1D450" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"></path><path id="MJX-TEX-I-1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"></path><path id="MJX-TEX-N-2F" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"></path><path id="MJX-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-N-22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z"></path><path id="MJX-TEX-N-7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path id="MJX-TEX-N-226A" d="M639 -48Q639 -54 634 -60T619 -67H618Q612 -67 536 -26Q430 33 329 88Q61 235 59 239Q56 243 56 250T59 261Q62 266 336 415T615 567L619 568Q622 567 625 567Q639 562 639 548Q639 540 633 534Q632 532 374 391L117 250L374 109Q632 -32 633 -34Q639 -40 639 -48ZM944 -48Q944 -54 939 -60T924 -67H923Q917 -67 841 -26Q735 33 634 88Q366 235 364 239Q361 243 361 250T364 261Q367 266 641 415T920 567L924 568Q927 567 930 567Q944 562 944 548Q944 540 938 534Q937 532 679 391L422 250L679 109Q937 -32 938 -34Q944 -40 944 -48Z"></path><path id="MJX-TEX-N-2248" d="M55 319Q55 360 72 393T114 444T163 472T205 482Q207 482 213 482T223 483Q262 483 296 468T393 413L443 381Q502 346 553 346Q609 346 649 375T694 454Q694 465 698 474T708 483Q722 483 722 452Q722 386 675 338T555 289Q514 289 468 310T388 357T308 404T224 426Q164 426 125 393T83 318Q81 289 69 289Q55 289 55 319ZM55 85Q55 126 72 159T114 210T163 238T205 248Q207 248 213 248T223 249Q262 249 296 234T393 179L443 147Q502 112 553 112Q609 112 649 141T694 220Q694 249 708 249T722 217Q722 153 675 104T555 55Q514 55 468 76T388 123T308 170T224 192Q164 192 125 159T83 84Q80 55 69 55Q55 55 55 85Z"></path><path id="MJX-TEX-N-74" d="M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z"></path><path id="MJX-TEX-N-61" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z"></path><path id="MJX-TEX-SO-221A" d="M263 249Q264 249 315 130T417 -108T470 -228L725 302Q981 837 982 839Q989 850 1001 850Q1008 850 1013 844T1020 832V826L741 243Q645 43 540 -176Q479 -303 469 -324T453 -348Q449 -350 436 -350L424 -349L315 -96Q206 156 205 156L171 130Q138 104 137 104L111 130L263 249Z"></path><path id="MJX-TEX-N-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path id="MJX-TEX-N-64" d="M376 495Q376 511 376 535T377 568Q377 613 367 624T316 637H298V660Q298 683 300 683L310 684Q320 685 339 686T376 688Q393 689 413 690T443 693T454 694H457V390Q457 84 458 81Q461 61 472 55T517 46H535V0Q533 0 459 -5T380 -11H373V44L365 37Q307 -11 235 -11Q158 -11 96 50T34 215Q34 315 97 378T244 442Q319 442 376 393V495ZM373 342Q328 405 260 405Q211 405 173 369Q146 341 139 305T131 211Q131 155 138 120T173 59Q203 26 251 26Q322 26 373 103V342Z"></path><path id="MJX-TEX-I-1D443" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path id="MJX-TEX-I-1D438" d="M492 213Q472 213 472 226Q472 230 477 250T482 285Q482 316 461 323T364 330H312Q311 328 277 192T243 52Q243 48 254 48T334 46Q428 46 458 48T518 61Q567 77 599 117T670 248Q680 270 683 272Q690 274 698 274Q718 274 718 261Q613 7 608 2Q605 0 322 0H133Q31 0 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H757Q764 676 764 669Q764 664 751 557T737 447Q735 440 717 440H705Q698 445 698 453L701 476Q704 500 704 528Q704 558 697 578T678 609T643 625T596 632T532 634H485Q397 633 392 631Q388 629 386 622Q385 619 355 499T324 377Q347 376 372 376H398Q464 376 489 391T534 472Q538 488 540 490T557 493Q562 493 565 493T570 492T572 491T574 487T577 483L544 351Q511 218 508 216Q505 213 492 213Z"></path></defs></svg><div class="reading-progress" aria-hidden="true"><i></i></div><aside class="rail" id="rail" aria-label="课程目录"><div class="rail-head"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="10" fill="currentColor"/><path d="M8 24c4-9 8-9 12 0s8 9 12 0M8 16c4-6 8-6 12 0s8 6 12 0" fill="none" stroke="var(--sheet)" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>数学物理方程</strong><small>讲义 · 自学读本</small></span></a><button class="rail-search" type="button" data-search-open><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>搜索讲义</span><kbd data-kbd>Ctrl K</kbd></button></div><button class="rail-close" type="button" data-rail-close aria-label="关闭课程目录"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div class="rail-scroll"><nav class="rail-nav"><div class="r-chapter"><a class="r-ch-head" href="../../index.html#ch-1"><span class="r-ch-no">01</span><span class="r-ch-name">方程从哪来，什么叫定解问题</span></a><ul class="r-list"><li><a class="r-item" href="../../lectures/1.1/" data-id="1.1"><span class="r-item-no">1.1</span><span class="r-item-title">引入与基本概念</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/1.2/" data-id="1.2"><span class="r-item-no">1.2</span><span class="r-item-title">典型方程的导出</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/1.3/" data-id="1.3"><span class="r-item-no">1.3</span><span class="r-item-title">定解条件与定解问题</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/1.4/" data-id="1.4"><span class="r-item-no">1.4</span><span class="r-item-title">定解问题的适定性</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/1.5/" data-id="1.5"><span class="r-item-no">1.5</span><span class="r-item-title">线性叠加原理</span><span class="r-item-mark" aria-hidden="true"></span></a></li></ul></div><div class="r-chapter"><a class="r-ch-head" href="../../index.html#ch-2"><span class="r-ch-no">02</span><span class="r-ch-name">方程怎么分类，怎么化简</span></a><ul class="r-list"><li><a class="r-item" href="../../lectures/2.1/" data-id="2.1"><span class="r-item-no">2.1</span><span class="r-item-title">两个自变量的方程的分类与化简</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/2.2/" data-id="2.2"><span class="r-item-no">2.2</span><span class="r-item-title">多个自变量的方程的分类与化简</span><span class="r-item-mark" aria-hidden="true"></span></a></li></ul></div><div class="r-chapter"><a class="r-ch-head" href="../../index.html#ch-3"><span class="r-ch-no">03</span><span class="r-ch-name">波动方程的初值问题</span></a><ul class="r-list"><li><a class="r-item" href="../../lectures/3.1/" data-id="3.1"><span class="r-item-no">3.1</span><span class="r-item-title">一维波动方程初值问题</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/3.2/" data-id="3.2"><span class="r-item-no">3.2</span><span class="r-item-title">三维波动方程初值问题</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/3.3/" data-id="3.3"><span class="r-item-no">3.3</span><span class="r-item-title">二维波动方程初值问题</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/3.4/" data-id="3.4"><span class="r-item-no">3.4</span><span class="r-item-title">依赖区域、决定区域、影响区域和特征锥</span><span class="r-item-mark" aria-hidden="true"></span></a></li></ul></div><div class="r-chapter"><a class="r-ch-head" href="../../index.html#ch-4"><span class="r-ch-no">04</span><span class="r-ch-name">分离变量与特征值问题</span></a><ul class="r-list"><li><a class="r-item" href="../../lectures/4.1/" data-id="4.1"><span class="r-item-no">4.1</span><span class="r-item-title">正交函数系和广义傅里叶级数</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/4.2/" data-id="4.2"><span class="r-item-no">4.2</span><span class="r-item-title">施图姆—刘维尔特征值问题</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/4.3/" data-id="4.3"><span class="r-item-no">4.3</span><span class="r-item-title">齐次方程和齐次边界条件的定解问题</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/4.4/" data-id="4.4"><span class="r-item-no">4.4</span><span class="r-item-title">非齐次方程和齐次边界条件的定解问题</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../lectures/4.5/" data-id="4.5"><span class="r-item-no">4.5</span><span class="r-item-title">非齐次边界条件的处理</span><span class="r-item-mark" aria-hidden="true"></span></a></li></ul></div><div class="r-chapter r-prep"><div class="r-ch-head r-ch-head--static"><span class="r-ch-no">00</span><span class="r-ch-name">预备知识</span></div><ul class="r-list"><li><a class="r-item" href="../../prep/1/" data-id="prep/1/"><span class="r-item-no">P01</span><span class="r-item-title">偏导数</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../prep/2/" data-id="prep/2/"><span class="r-item-no">P02</span><span class="r-item-title">全微分与链式法则</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item is-current" href="../../prep/3/" data-id="prep/3/" aria-current="page"><span class="r-item-no">P03</span><span class="r-item-title">微元法：取一小段，再让它缩回去</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../prep/4/" data-id="prep/4/"><span class="r-item-no">P04</span><span class="r-item-title">线性与齐次</span><span class="r-item-mark" aria-hidden="true"></span></a></li><li><a class="r-item" href="../../prep/5/" data-id="prep/5/"><span class="r-item-no">P05</span><span class="r-item-title">二次型与惯性指数</span><span class="r-item-mark" aria-hidden="true"></span></a></li></ul></div></nav></div><div class="rail-foot"><div class="rail-prog-top"><span>学习进度</span><b data-overall-text>16 讲</b></div><div class="rail-bar"><i data-overall-bar></i></div></div></aside><div class="rail-scrim" data-rail-close aria-hidden="true"></div><header class="topbar" id="topbar"><button class="tb-btn tb-menu" type="button" data-rail-toggle aria-label="打开课程目录" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button><nav class="tb-crumbs" aria-label="面包屑"><a href="../../index.html">课程目录</a><span class="tb-sep">/</span><a href="../../index.html#prep">预备知识</a><span class="tb-sep">/</span><span class="tb-cur" aria-current="page">预备 03</span></nav><div class="tb-tools"><button class="tb-btn tb-search-btn" type="button" data-search-open aria-label="搜索讲义" title="搜索讲义（Ctrl K）"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><kbd data-kbd>Ctrl K</kbd></button><div class="tb-pop-wrap"><button class="tb-btn tb-aa" type="button" data-font-toggle aria-label="调整正文字号" aria-expanded="false">Aa</button><div class="tb-pop" data-font-pop hidden><span class="tb-pop-k">正文字号</span><div class="font-seg" role="group" aria-label="正文字号"><button type="button" data-font-set="0">小</button><button type="button" data-font-set="1">标准</button><button type="button" data-font-set="2">大</button><button type="button" data-font-set="3">特大</button></div></div></div><button class="tb-btn tb-theme" type="button" data-theme-toggle aria-label="切换深色模式"><svg class="icon ic-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon ic-sun" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="tb-btn tb-focus" type="button" data-focus-toggle aria-label="专注模式" aria-pressed="false" title="专注模式"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></button></div></header><div class="shell"><main class="article" id="content"><article class="lecture"><header class="lec-head lec-head--plain"><div class="lec-kicker"><span class="kicker-bar" aria-hidden="true"></span><span>预备知识 · 读讲义之前可能需要的</span></div><h1 class="lec-title"><span class="lec-num">预备 03</span><span class="lec-name">微元法：取一小段，再让它缩回去</span></h1><div class="lec-meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>约 6 分钟</span></div></header><div class="lecture-body"><p>这一篇不讲新数学，讲一个动作。第 1 章里推方程，几乎每一步都在重复这个动作。</p>
+<section class="sec" id="s1"><h2 class="sec-head"><span class="sec-num">01</span><span class="sec-name">为什么不能直接对整个物体用牛顿第二定律</span><a class="sec-anchor" href="#s1" aria-label="本节链接">#</a></h2><div class="sec-body"><p>牛顿第二定律是给&quot;质点&quot;写的：<svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="7.895ex" height="1.724ex" role="img" focusable="false" viewBox="0 -680 3489.6 762" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.186ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D439" xlink:href="#MJX-TEX-I-1D439"></use></g><g data-mml-node="mo" transform="translate(1026.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(2082.6,0)"><use data-c="1D45A" xlink:href="#MJX-TEX-I-1D45A"></use></g><g data-mml-node="mi" transform="translate(2960.6,0)"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g></g></g></svg>。可一根弦有无数个点，每个点的加速度都不一样，你没法写&quot;这根弦的加速度&quot;。</p>
+<p>能做的只有一件事：<strong>在物体内部取一小块，小到可以当成一个点，对这一小块用定律。</strong> 然后让这一块缩回去，缩到一点。</p>
+<p>这就是微元法。三步：</p>
+<ol>
+<li><strong>取</strong>：在物体里取一小块，记下它有多大（长度 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.179ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1405 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg>、面积 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.344ex" height="1.67ex" role="img" focusable="false" viewBox="0 -716 1478 738" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D446" xlink:href="#MJX-TEX-I-1D446"></use></g></g></g></svg>、体积 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.624ex" height="1.67ex" role="img" focusable="false" viewBox="0 -716 1602 738" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D449" xlink:href="#MJX-TEX-I-1D449"></use></g></g></g></svg>）。</li>
+<li><strong>算</strong>：把这一小块上的所有量，用&quot;密度 × 尺寸&quot;写成具体的式子。比如质量是 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="4.348ex" height="2.109ex" role="img" focusable="false" viewBox="0 -716 1922 932" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.489ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D70C" xlink:href="#MJX-TEX-I-1D70C"></use></g><g data-mml-node="mi" transform="translate(517,0)"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(1350,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg>，受的力是 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="4.873ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 2154 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D439" xlink:href="#MJX-TEX-I-1D439"></use></g><g data-mml-node="mi" transform="translate(749,0)"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(1582,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg>。</li>
+<li><strong>缩</strong>：让 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="7.829ex" height="1.67ex" role="img" focusable="false" viewBox="0 -716 3460.6 738" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(1682.8,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(2960.6,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg>，把差商换成导数。</li>
+</ol>
+</div></section><section class="sec" id="s2"><h2 class="sec-head"><span class="sec-num">02</span><span class="sec-name">一个动作示范：为什么除以 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.179ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1405 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg></span><a class="sec-anchor" href="#s2" aria-label="本节链接">#</a></h2><div class="sec-body"><p>弦上取一小段，两端受到的竖直力分别是 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="7.201ex" height="1.742ex" role="img" focusable="false" viewBox="0 -759 3182.8 770" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D447" xlink:href="#MJX-TEX-I-1D447"></use></g><g data-mml-node="mi" transform="translate(870.7,0)"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(2098.7,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="msup" transform="translate(2265.3,0)"><g data-mml-node="mi"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g><g data-mml-node="mo" transform="translate(673,363) scale(0.707)"><use data-c="2032" xlink:href="#MJX-TEX-V-2032"></use></g></g></g></g></svg> 和 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="6.573ex" height="1.557ex" role="img" focusable="false" viewBox="0 -677 2905.3 688" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D447" xlink:href="#MJX-TEX-I-1D447"></use></g><g data-mml-node="mi" transform="translate(870.7,0)"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(2098.7,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="mi" transform="translate(2265.3,0)"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g></g></g></svg>。写牛顿第二定律：</p>
+<div class="math-block" data-tex="T\sin\alpha&#x27;-T\sin\alpha=\rho\Delta x\,u_{tt} ."><svg class="m-d" xmlns="http://www.w3.org/2000/svg" width="27.549ex" height="2.319ex" role="img" focusable="false" viewBox="0 -809 12176.7 1025" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.489ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D447" xlink:href="#MJX-TEX-I-1D447"></use></g><g data-mml-node="mi" transform="translate(870.7,0)"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(2098.7,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="msup" transform="translate(2265.3,0)"><g data-mml-node="mi"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g><g data-mml-node="mo" transform="translate(673,413) scale(0.707)"><use data-c="2032" xlink:href="#MJX-TEX-V-2032"></use></g></g><g data-mml-node="mo" transform="translate(3405,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mi" transform="translate(4405.2,0)"><use data-c="1D447" xlink:href="#MJX-TEX-I-1D447"></use></g><g data-mml-node="mi" transform="translate(5275.9,0)"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(6503.9,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="mi" transform="translate(6670.6,0)"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g><g data-mml-node="mo" transform="translate(7588.3,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(8644.1,0)"><use data-c="1D70C" xlink:href="#MJX-TEX-I-1D70C"></use></g><g data-mml-node="mi" transform="translate(9161.1,0)"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(9994.1,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mstyle" transform="translate(10566.1,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="msub" transform="translate(10733.1,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="TeXAtom" transform="translate(605,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mi" transform="translate(361,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g></g><g data-mml-node="mo" transform="translate(11898.7,0)"><use data-c="2E" xlink:href="#MJX-TEX-N-2E"></use></g></g></g></svg></div>
+<p>右边有 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.179ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1405 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg>，左边没有。<strong>不能直接让 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="7.829ex" height="1.67ex" role="img" focusable="false" viewBox="0 -716 3460.6 738" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(1682.8,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(2960.6,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg></strong>——那样右边变成 0，左边不变，式子就废了。</p>
+<p>所以先两边同除以 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.179ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1405 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg>：</p>
+<div class="math-block" data-tex="\frac{T\sin\alpha&#x27;-T\sin\alpha}{\Delta x}=\rho\,u_{tt} ."><svg class="m-d" xmlns="http://www.w3.org/2000/svg" width="25.366ex" height="4.823ex" role="img" focusable="false" viewBox="0 -1435 11211.7 2132" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -1.577ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mfrac"><g data-mml-node="mrow" transform="translate(220,676)"><g data-mml-node="mi"><use data-c="1D447" xlink:href="#MJX-TEX-I-1D447"></use></g><g data-mml-node="mi" transform="translate(870.7,0)"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(2098.7,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="msup" transform="translate(2265.3,0)"><g data-mml-node="mi"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g><g data-mml-node="mo" transform="translate(673,363) scale(0.707)"><use data-c="2032" xlink:href="#MJX-TEX-V-2032"></use></g></g><g data-mml-node="mo" transform="translate(3405,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mi" transform="translate(4405.2,0)"><use data-c="1D447" xlink:href="#MJX-TEX-I-1D447"></use></g><g data-mml-node="mi" transform="translate(5275.9,0)"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(6503.9,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="mi" transform="translate(6670.6,0)"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g></g><g data-mml-node="mrow" transform="translate(3172.8,-686)"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g><rect width="7510.6" height="60" x="120" y="220"></rect></g><g data-mml-node="mo" transform="translate(8028.3,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(9084.1,0)"><use data-c="1D70C" xlink:href="#MJX-TEX-I-1D70C"></use></g><g data-mml-node="mstyle" transform="translate(9601.1,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="msub" transform="translate(9768.1,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="TeXAtom" transform="translate(605,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mi" transform="translate(361,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g></g><g data-mml-node="mo" transform="translate(10933.7,0)"><use data-c="2E" xlink:href="#MJX-TEX-N-2E"></use></g></g></g></svg></div>
+<p>现在左边是一个<strong>差商</strong>：分子是两端的差，分母是这段的长度。让 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="7.829ex" height="1.67ex" role="img" focusable="false" viewBox="0 -716 3460.6 738" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(1682.8,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(2960.6,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg>，差商变成导数：</p>
+<div class="math-block" data-tex="\frac{\partial}{\partial x}\left(T\sin\alpha\right)=\rho\,u_{tt} ."><svg class="m-d" xmlns="http://www.w3.org/2000/svg" width="19.734ex" height="4.749ex" role="img" focusable="false" viewBox="0 -1391 8722.4 2099" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -1.602ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mfrac"><g data-mml-node="mi" transform="translate(506,676)"><use data-c="1D715" xlink:href="#MJX-TEX-I-1D715"></use></g><g data-mml-node="mrow" transform="translate(220,-686)"><g data-mml-node="mi"><use data-c="1D715" xlink:href="#MJX-TEX-I-1D715"></use></g><g data-mml-node="mi" transform="translate(566,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g><rect width="1338" height="60" x="120" y="220"></rect></g><g data-mml-node="mrow" transform="translate(1578,0)"><g data-mml-node="mo"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(389,0)"><use data-c="1D447" xlink:href="#MJX-TEX-I-1D447"></use></g><g data-mml-node="mi" transform="translate(1259.7,0)"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(2487.7,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="mi" transform="translate(2654.3,0)"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g><g data-mml-node="mo" transform="translate(3294.3,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g></g><g data-mml-node="mo" transform="translate(5539.1,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(6594.9,0)"><use data-c="1D70C" xlink:href="#MJX-TEX-I-1D70C"></use></g><g data-mml-node="mstyle" transform="translate(7111.9,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="msub" transform="translate(7278.9,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="TeXAtom" transform="translate(605,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mi" transform="translate(361,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g></g><g data-mml-node="mo" transform="translate(8444.4,0)"><use data-c="2E" xlink:href="#MJX-TEX-N-2E"></use></g></g></g></svg></div>
+<p>再把 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="4.603ex" height="1.538ex" role="img" focusable="false" viewBox="0 -669 2034.7 680" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(1228,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="mi" transform="translate(1394.7,0)"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g></g></g></svg> 换成 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="2.397ex" height="1.357ex" role="img" focusable="false" viewBox="0 -442 1059.5 599.8" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.357ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></g></svg>（微小振动），就是 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="11.729ex" height="2.02ex" role="img" focusable="false" viewBox="0 -677 5184 893" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.489ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D447" xlink:href="#MJX-TEX-I-1D447"></use></g><g data-mml-node="msub" transform="translate(704,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="TeXAtom" transform="translate(605,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mi" transform="translate(572,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g><g data-mml-node="mo" transform="translate(2445.7,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(3501.5,0)"><use data-c="1D70C" xlink:href="#MJX-TEX-I-1D70C"></use></g><g data-mml-node="msub" transform="translate(4018.5,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="TeXAtom" transform="translate(605,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mi" transform="translate(361,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g></g></g></g></svg>。</p>
+<details class="quiz"><summary class="quiz-summary"><span class="quiz-icon" aria-hidden="true">?</span><span class="quiz-q"><span class="quiz-q-text">为什么一定要先除以 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.179ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1405 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg>，不能让 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="7.829ex" height="1.67ex" role="img" focusable="false" viewBox="0 -716 3460.6 738" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(1682.8,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(2960.6,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg> 之后再除？</span></span><span class="quiz-chev" aria-hidden="true"></span></summary><div class="quiz-a"><div class="quiz-a-in"><span class="quiz-a-label">答案</span><div class="quiz-a-text">因为 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="7.829ex" height="1.67ex" role="img" focusable="false" viewBox="0 -716 3460.6 738" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(1682.8,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(2960.6,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg> 之后就没有 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.179ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1405 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg> 了，除以零没有意义。差商必须在&quot;还没有缩到零&quot;的时候写出来，极限才有对象。这个顺序是微积分的基本功：先写差商，再取极限。</div></div></div></details>
+</div></section><section class="sec" id="s3"><h2 class="sec-head"><span class="sec-num">03</span><span class="sec-name">同一个动作，用在热上</span><a class="sec-anchor" href="#s3" aria-label="本节链接">#</a></h2><div class="sec-body"><p>热传导的写法完全一样，只是&quot;力&quot;换成了&quot;热量&quot;。</p>
+<ol>
+<li><strong>取</strong>：在物体里取一块体积 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="1.74ex" height="1.595ex" role="img" focusable="false" viewBox="0 -683 769 705" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D449" xlink:href="#MJX-TEX-I-1D449"></use></g></g></g></svg>，取一段时间 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="5.873ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2595.8 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="msub" transform="translate(278,0)"><g data-mml-node="mi"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mn" transform="translate(394,-150) scale(0.707)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g><g data-mml-node="mo" transform="translate(1075.6,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="msub" transform="translate(1520.2,0)"><g data-mml-node="mi"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mn" transform="translate(394,-150) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(2317.8,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g></g></g></svg>。</li>
+<li><strong>算</strong>：这块体积里增加了多少热（<svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="9.783ex" height="2.109ex" role="img" focusable="false" viewBox="0 -716 4324.3 932" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.489ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D450" xlink:href="#MJX-TEX-I-1D450"></use></g><g data-mml-node="mi" transform="translate(433,0)"><use data-c="1D70C" xlink:href="#MJX-TEX-I-1D70C"></use></g><g data-mml-node="mstyle" transform="translate(950,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="msub" transform="translate(1117,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g><g data-mml-node="mstyle" transform="translate(2027.3,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mi" transform="translate(2194.3,0)"><use data-c="1D449" xlink:href="#MJX-TEX-I-1D449"></use></g><g data-mml-node="mstyle" transform="translate(2963.3,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mi" transform="translate(3130.3,0)"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(3963.3,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g></g></svg>）、边界流进来多少（<svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="17.09ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 7553.9 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mi" transform="translate(778,0)"><use data-c="1D458" xlink:href="#MJX-TEX-I-1D458"></use></g><g data-mml-node="mstyle" transform="translate(1299,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mi" transform="translate(1466,0)"><use data-c="1D715" xlink:href="#MJX-TEX-I-1D715"></use></g><g data-mml-node="mi" transform="translate(2032,0)"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(2604,0)"><g data-mml-node="mo"><use data-c="2F" xlink:href="#MJX-TEX-N-2F"></use></g></g><g data-mml-node="mi" transform="translate(3104,0)"><use data-c="1D715" xlink:href="#MJX-TEX-I-1D715"></use></g><g data-mml-node="mi" transform="translate(3670,0)"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mo" transform="translate(4492.2,0)"><use data-c="22C5" xlink:href="#MJX-TEX-N-22C5"></use></g><g data-mml-node="mi" transform="translate(4992.4,0)"><use data-c="1D446" xlink:href="#MJX-TEX-I-1D446"></use></g><g data-mml-node="mo" transform="translate(5859.7,0)"><use data-c="22C5" xlink:href="#MJX-TEX-N-22C5"></use></g><g data-mml-node="mi" transform="translate(6359.9,0)"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(7192.9,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g></g></svg>）、内部产生多少（<svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="6.891ex" height="1.67ex" role="img" focusable="false" viewBox="0 -716 3046 738" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D439" xlink:href="#MJX-TEX-I-1D439"></use></g><g data-mml-node="mstyle" transform="translate(749,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mi" transform="translate(916,0)"><use data-c="1D449" xlink:href="#MJX-TEX-I-1D449"></use></g><g data-mml-node="mstyle" transform="translate(1685,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mi" transform="translate(1852,0)"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(2685,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g></g></svg>）。</li>
+<li><strong>缩</strong>：让 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="1.74ex" height="1.595ex" role="img" focusable="false" viewBox="0 -683 769 705" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D449" xlink:href="#MJX-TEX-I-1D449"></use></g></g></g></svg> 和 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="2.701ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1194 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g></g></svg> 都缩到零。</li>
+</ol>
+<p>这里有个技术细节：第 2 步算出来的三项，一个是体积分、一个是面积分，量纲不一样，不能直接相加。要先用<strong>高斯公式</strong>把面积分换成体积分，三项才能并到一个积分号里。并完之后，因为 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="1.74ex" height="1.595ex" role="img" focusable="false" viewBox="0 -683 769 705" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D449" xlink:href="#MJX-TEX-I-1D449"></use></g></g></g></svg> 是任取的，被积函数必须处处为零——这才得到逐点成立的微分方程。</p>
+<details class="quiz"><summary class="quiz-summary"><span class="quiz-icon" aria-hidden="true">?</span><span class="quiz-q"><span class="quiz-q-text">为什么&quot;<svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="1.74ex" height="1.595ex" role="img" focusable="false" viewBox="0 -683 769 705" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D449" xlink:href="#MJX-TEX-I-1D449"></use></g></g></g></svg> 任取&quot;就能推出被积函数为零？</span></span><span class="quiz-chev" aria-hidden="true"></span></summary><div class="quiz-a"><div class="quiz-a-in"><span class="quiz-a-label">答案</span><div class="quiz-a-text">如果一个连续函数在任意小块上的积分都是零，那它只能处处为零。否则取一小块在它不为零的地方，积分就不为零，矛盾。这一步是从&quot;整体成立&quot;走到&quot;逐点成立&quot;的关键。</div></div></div></details>
+</div></section><section class="sec" id="s4"><h2 class="sec-head"><span class="sec-num">04</span><span class="sec-name">三个常见的卡点</span><a class="sec-anchor" href="#s4" aria-label="本节链接">#</a></h2><div class="sec-body"><p><strong>卡点一：<svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.179ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1405 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg> 到底多小？</strong>
+推导过程中它是个普通的小量，最后一步才令它趋于零。所以中间步骤里可以放心地把它当成一个正数来除、来约。</p>
+<p><strong>卡点二：为什么可以把 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="4.603ex" height="1.538ex" role="img" focusable="false" viewBox="0 -669 2034.7 680" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(1228,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="mi" transform="translate(1394.7,0)"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g></g></g></svg> 换成 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="2.397ex" height="1.357ex" role="img" focusable="false" viewBox="0 -442 1059.5 599.8" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.357ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></g></svg>？</strong>
+这是&quot;微小振动&quot;假设的用处。<svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="8.305ex" height="2.26ex" role="img" focusable="false" viewBox="0 -749.5 3671 999" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.564ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo" transform="translate(0 -0.5)"><use data-c="7C" xlink:href="#MJX-TEX-N-7C"></use></g><g data-mml-node="msub" transform="translate(278,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(1337.5,0)"><g data-mml-node="mo" transform="translate(0 -0.5)"><use data-c="7C" xlink:href="#MJX-TEX-N-7C"></use></g></g><g data-mml-node="mo" transform="translate(1893.2,0)"><use data-c="226A" xlink:href="#MJX-TEX-N-226A"></use></g><g data-mml-node="mn" transform="translate(3171,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g></g></svg> 时 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="18.129ex" height="1.871ex" role="img" focusable="false" viewBox="0 -669 8012.9 826.8" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.357ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="73" xlink:href="#MJX-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(672,0)"></use></g><g data-mml-node="mo" transform="translate(1228,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="mi" transform="translate(1394.7,0)"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g><g data-mml-node="mo" transform="translate(2312.4,0)"><use data-c="2248" xlink:href="#MJX-TEX-N-2248"></use></g><g data-mml-node="mi" transform="translate(3368.2,0)"><use data-c="74" xlink:href="#MJX-TEX-N-74"></use><use data-c="61" xlink:href="#MJX-TEX-N-61" transform="translate(389,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(889,0)"></use></g><g data-mml-node="mo" transform="translate(4813.2,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="mi" transform="translate(4979.9,0)"><use data-c="1D6FC" xlink:href="#MJX-TEX-I-1D6FC"></use></g><g data-mml-node="mo" transform="translate(5897.7,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="msub" transform="translate(6953.4,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></g></svg>。换成之后方程变成线性的；不换，方程里会出现 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="9.597ex" height="5.29ex" role="img" focusable="false" viewBox="0 -1118 4241.9 2338" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -2.76ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mstyle"><g data-mml-node="mfrac"><g data-mml-node="msub" transform="translate(1591.2,676)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g><g data-mml-node="msqrt" transform="translate(220,-940.1)"><g transform="translate(1020,0)"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(722.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msubsup" transform="translate(1722.4,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="mn" transform="translate(605,289) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><g data-mml-node="mi" transform="translate(605,-247) scale(0.707)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g><g data-mml-node="mo" transform="translate(0,70.1)"><use data-c="221A" xlink:href="#MJX-TEX-SO-221A"></use></g><rect width="2781.9" height="60" x="1020" y="860.1"></rect></g><rect width="4001.9" height="60" x="120" y="220"></rect></g></g></g></g></svg> 这种非线性项，整门课的技术就用不上了。</p>
+<p><strong>卡点三：取的具体形状重要吗？</strong>
+不重要。取一段、取一块、取一个球，结果都一样。选形状只为了算起来方便——弦取一段、热取一块、流体取一个立方体。</p>
+</div></section><section class="sec" id="s5"><h2 class="sec-head"><span class="sec-num">05</span><span class="sec-name">自己练一下</span><a class="sec-anchor" href="#s5" aria-label="本节链接">#</a></h2><div class="sec-body"><ol>
+<li>用微元法推&quot;一根均匀杆的纵振动&quot;。取一小段 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="10.17ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 4495.1 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(278,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(850,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mi" transform="translate(1294.7,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(2088.9,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(3089.1,0)"><g data-mml-node="mi"><use data-c="64" xlink:href="#MJX-TEX-N-64"></use></g></g><g data-mml-node="mi" transform="translate(3645.1,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(4217.1,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g></g></g></svg>，左端应力 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="8.035ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 3551.7 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D443" xlink:href="#MJX-TEX-I-1D443"></use></g><g data-mml-node="mo" transform="translate(751,0)"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(1140,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(1712,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mi" transform="translate(2156.7,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mo" transform="translate(2517.7,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g><g data-mml-node="mi" transform="translate(2906.7,0)"><use data-c="1D446" xlink:href="#MJX-TEX-I-1D446"></use></g></g></g></svg>，右端 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="13.353ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 5902.1 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D443" xlink:href="#MJX-TEX-I-1D443"></use></g><g data-mml-node="mo" transform="translate(751,0)"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(1140,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(1934.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(2934.4,0)"><g data-mml-node="mi"><use data-c="64" xlink:href="#MJX-TEX-N-64"></use></g></g><g data-mml-node="mi" transform="translate(3490.4,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(4062.4,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mi" transform="translate(4507.1,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mo" transform="translate(4868.1,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g><g data-mml-node="mi" transform="translate(5257.1,0)"><use data-c="1D446" xlink:href="#MJX-TEX-I-1D446"></use></g></g></g></svg>，胡克定律 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="9.22ex" height="1.902ex" role="img" focusable="false" viewBox="0 -683 4075 840.8" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.357ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D443" xlink:href="#MJX-TEX-I-1D443"></use></g><g data-mml-node="mo" transform="translate(1028.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(2084.6,0)"><use data-c="1D438" xlink:href="#MJX-TEX-I-1D438"></use></g><g data-mml-node="mstyle" transform="translate(2848.6,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="msub" transform="translate(3015.6,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></g></svg>。你的结论应该是 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="11.151ex" height="2.244ex" role="img" focusable="false" viewBox="0 -833.9 4928.6 991.7" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.357ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="TeXAtom" transform="translate(605,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mi" transform="translate(361,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g></g></g><g data-mml-node="mo" transform="translate(1443.3,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="msup" transform="translate(2499.1,0)"><g data-mml-node="mi"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mn" transform="translate(562,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="msub" transform="translate(3464.6,0)"><g data-mml-node="mi"><use data-c="1D462" xlink:href="#MJX-TEX-I-1D462"></use></g><g data-mml-node="TeXAtom" transform="translate(605,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mi" transform="translate(572,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></g></g></svg>，<svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="9.231ex" height="2.452ex" role="img" focusable="false" viewBox="0 -833.9 4080.1 1083.9" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mn" transform="translate(562,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(1243.3,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(2299.1,0)"><use data-c="1D438" xlink:href="#MJX-TEX-I-1D438"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(3063.1,0)"><g data-mml-node="mo"><use data-c="2F" xlink:href="#MJX-TEX-N-2F"></use></g></g><g data-mml-node="mi" transform="translate(3563.1,0)"><use data-c="1D70C" xlink:href="#MJX-TEX-I-1D70C"></use></g></g></g></svg>。</li>
+<li>如果忘了除以 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="3.179ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1405 727" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.025ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg> 就直接让 <svg class="m-i" xmlns="http://www.w3.org/2000/svg" width="7.829ex" height="1.67ex" role="img" focusable="false" viewBox="0 -716 3460.6 738" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(1682.8,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(2960.6,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg>，会得到什么？这个&quot;结果&quot;错在哪里？</li>
+</ol>
+<p>推完你会发现：弦的横振动、杆的纵振动、热的传导，三个完全不同的物理过程，用的是同一个动作。这就是为什么这门课能把它们放在一起讲。</p>
+</div></section></div><nav class="pager" aria-label="阅读翻页"><a class="pager-link pager-prev" href="../../prep/2/"><span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>上一篇</span></span><span class="pager-main"><span class="pager-no">P02</span><span class="pager-title">全微分与链式法则</span></span></a><a class="pager-link pager-next" href="../../prep/4/"><span class="pager-dir"><span>下一篇</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="pager-main"><span class="pager-no">P04</span><span class="pager-title">线性与齐次</span></span></a></nav><footer class="page-foot"><span>数学物理方程 · 预备</span><span class="page-foot-dot">·</span><span>公式预渲染 · 离线可读</span></footer></article></main><aside class="toc" aria-label="本讲目录"><div class="toc-inner"><div class="toc-head"><span class="toc-kicker">本讲目录</span><span class="toc-meta">约 6 分钟</span></div><nav class="toc-nav" aria-label="小节导航"><a class="toc-link is-active" href="#s1" data-sec="s1"><span class="toc-no">01</span><span class="toc-text">为什么不能直接对整个物体用牛顿第二定律</span></a><a class="toc-link" href="#s2" data-sec="s2"><span class="toc-no">02</span><span class="toc-text">一个动作示范：为什么除以 Δ x</span></a><a class="toc-link" href="#s3" data-sec="s3"><span class="toc-no">03</span><span class="toc-text">同一个动作，用在热上</span></a><a class="toc-link" href="#s4" data-sec="s4"><span class="toc-no">04</span><span class="toc-text">三个常见的卡点</span></a><a class="toc-link" href="#s5" data-sec="s5"><span class="toc-no">05</span><span class="toc-text">自己练一下</span></a></nav><div class="toc-progress"><div class="toc-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-bg" cx="22" cy="22" r="18"/><circle class="ring-fg" data-ring cx="22" cy="22" r="18"/></svg><b data-progress-pct>0%</b></div><div class="toc-prog-text"><span class="toc-prog-k">阅读进度</span><span class="toc-prog-v" data-progress-note>从第一节开始</span></div></div></div></aside></div></body></html>
