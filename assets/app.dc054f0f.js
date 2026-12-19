@@ -585,8 +585,17 @@
     }
   }
 
+  /* ---------------------------------------------------------------- ask layer */
+  /* The "问" capsule, anchored Q&A panel and conversation history live in ask.<hash>.js.
+     It is fetched only on reading pages and only after the page is already usable. */
+  function initAsk() {
+    var src = body.dataset.ask;
+    if (!src) return;
+    loadScriptOnce(src).catch(function () {});
+  }
+
   /* ---------------------------------------------------------------- boot */
-  if (page === 'reading') { initReading(); initLabs(); initPrefetch(); }
+  if (page === 'reading') { initReading(); initLabs(); initPrefetch(); initAsk(); }
   if (page === 'home') initHome();
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
